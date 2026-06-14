@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript执行测试</title>
+</head>
+<body>
+    <h1>JavaScript执行测试</h1>
+    <button onclick="testAlert()">点击测试</button>
+    <p id="result"></p>
+
+    <script>
+        function testAlert() {
+            alert('JavaScript执行正常！');
+            document.getElementById('result').innerHTML = 'JavaScript执行成功！';
+            console.log('JavaScript执行成功！');
+        }
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            console.log('页面加载完成，JavaScript已准备就绪');
+            document.getElementById('result').innerHTML = '页面加载完成，JavaScript已准备就绪';
+        };
+    </script>
+</body>
+</html>

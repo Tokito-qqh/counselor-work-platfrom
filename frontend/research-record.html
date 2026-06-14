@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 科研情况</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>科研情况</h2>
+                        <p>辅导员记录本学期的科研情况，包括项目名称，项目编号，起止时间，项目类别，本人位次，批准部门，实到经费等具体信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加科研记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addResearchRecordModal">
+                            添加科研记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="researchSearch" placeholder="搜索项目名称">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchResearch()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 科研记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                科研记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>项目名称</th>
+                                                <th>项目编号</th>
+                                                <th>起止时间</th>
+                                                <th>项目类别</th>
+                                                <th>本人位次</th>
+                                                <th>批准部门</th>
+                                                <th>实到经费</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="researchRecordList">
+                                            <tr>
+                                                <td>大学生心理健康教育研究</td>
+                                                <td>2023001</td>
+                                                <td>2023-01-01 至 2023-12-31</td>
+                                                <td>校级</td>
+                                                <td>主持人</td>
+                                                <td>学校科研处</td>
+                                                <td>5000</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>高校辅导员职业发展路径研究</td>
+                                                <td>2023002</td>
+                                                <td>2023-03-01 至 2024-03-01</td>
+                                                <td>省级</td>
+                                                <td>参与人</td>
+                                                <td>教育厅</td>
+                                                <td>20000</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加科研记录模态框 -->
+    <div class="modal fade" id="addResearchRecordModal" tabindex="-1" role="dialog" aria-labelledby="addResearchRecordModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addResearchRecordModalLabel">添加科研记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addResearchRecordForm">
+                        <div class="form-group">
+                            <label for="projectName">项目名称</label>
+                            <input type="text" class="form-control" id="projectName" placeholder="请输入项目名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectNumber">项目编号</label>
+                            <input type="text" class="form-control" id="projectNumber" placeholder="请输入项目编号" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectStartDate">开始时间</label>
+                            <input type="date" class="form-control" id="projectStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectEndDate">结束时间</label>
+                            <input type="date" class="form-control" id="projectEndDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectType">项目类别</label>
+                            <select class="form-control" id="projectType" required>
+                                <option value="">请选择项目类别</option>
+                                <option value="校级">校级</option>
+                                <option value="市级">市级</option>
+                                <option value="省级">省级</option>
+                                <option value="国家级">国家级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="personalRank">本人位次</label>
+                            <input type="text" class="form-control" id="personalRank" placeholder="请输入本人位次" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="approvalDepartment">批准部门</label>
+                            <input type="text" class="form-control" id="approvalDepartment" placeholder="请输入批准部门" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="funding">实到经费</label>
+                            <input type="number" class="form-control" id="funding" placeholder="请输入实到经费" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addResearchRecord()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑科研记录模态框 -->
+    <div class="modal fade" id="editResearchRecordModal" tabindex="-1" role="dialog" aria-labelledby="editResearchRecordModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editResearchRecordModalLabel">编辑科研记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editResearchRecordForm">
+                        <div class="form-group">
+                            <label for="editProjectName">项目名称</label>
+                            <input type="text" class="form-control" id="editProjectName" placeholder="请输入项目名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProjectNumber">项目编号</label>
+                            <input type="text" class="form-control" id="editProjectNumber" placeholder="请输入项目编号" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProjectStartDate">开始时间</label>
+                            <input type="date" class="form-control" id="editProjectStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProjectEndDate">结束时间</label>
+                            <input type="date" class="form-control" id="editProjectEndDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProjectType">项目类别</label>
+                            <select class="form-control" id="editProjectType" required>
+                                <option value="">请选择项目类别</option>
+                                <option value="校级">校级</option>
+                                <option value="市级">市级</option>
+                                <option value="省级">省级</option>
+                                <option value="国家级">国家级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editPersonalRank">本人位次</label>
+                            <input type="text" class="form-control" id="editPersonalRank" placeholder="请输入本人位次" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editApprovalDepartment">批准部门</label>
+                            <input type="text" class="form-control" id="editApprovalDepartment" placeholder="请输入批准部门" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editFunding">实到经费</label>
+                            <input type="number" class="form-control" id="editFunding" placeholder="请输入实到经费" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateResearchRecord()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let researchRecords = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'research_records';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadResearchRecords();
+        });
+        
+        // 加载科研记录数据
+        function loadResearchRecords() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                researchRecords = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                researchRecords = [
+                    {id: 1, projectName: '大学生心理健康教育研究', projectNumber: '2023001', projectStartDate: '2023-01-01', projectEndDate: '2023-12-31', projectType: '校级', personalRank: '主持人', approvalDepartment: '学校科研处', funding: 5000},
+                    {id: 2, projectName: '高校辅导员职业发展路径研究', projectNumber: '2023002', projectStartDate: '2023-03-01', projectEndDate: '2024-03-01', projectType: '省级', personalRank: '参与人', approvalDepartment: '教育厅', funding: 20000}
+                ];
+                saveToLocalStorage();
+            }
+            renderResearchRecords();
+        }
+        
+        // 保存数据到localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(researchRecords));
+        }
+        
+        // 渲染科研记录列表
+        function renderResearchRecords() {
+            const table = document.getElementById('researchRecordList');
+            table.innerHTML = '';
+            
+            researchRecords.forEach(item => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${item.projectName}</td>
+                    <td>${item.projectNumber}</td>
+                    <td>${item.projectStartDate} 至 ${item.projectEndDate}</td>
+                    <td>${item.projectType}</td>
+                    <td>${item.personalRank}</td>
+                    <td>${item.approvalDepartment}</td>
+                    <td>${item.funding}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editResearchRecord(${item.id})")">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteResearchRecord(${item.id})")">删除</button>
+                    </td>
+                `;
+                table.appendChild(newRow);
+            });
+        }
+
+        // 删除记录
+        function deleteResearchRecord(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                researchRecords = researchRecords.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderResearchRecords();
+                alert('记录删除成功！');
+            }
+        }
+
+        // 兼容旧的删除函数
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < researchRecords.length) {
+                deleteResearchRecord(researchRecords[index].id);
+            }
+        }
+
+        // 编辑记录
+        function editResearchRecord(id) {
+            const item = researchRecords.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                // 填充编辑表单
+                document.getElementById('editProjectName').value = item.projectName;
+                document.getElementById('editProjectNumber').value = item.projectNumber;
+                document.getElementById('editProjectStartDate').value = item.projectStartDate;
+                document.getElementById('editProjectEndDate').value = item.projectEndDate;
+                document.getElementById('editProjectType').value = item.projectType;
+                document.getElementById('editPersonalRank').value = item.personalRank;
+                document.getElementById('editApprovalDepartment').value = item.approvalDepartment;
+                document.getElementById('editFunding').value = item.funding;
+                
+                // 打开编辑模态框
+                $('#editResearchRecordModal').modal('show');
+            }
+        }
+
+        // 兼容旧的编辑函数
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < researchRecords.length) {
+                editResearchRecord(researchRecords[index].id);
+            }
+        }
+
+        // 更新科研记录
+        function updateResearchRecord() {
+            if (currentEditId) {
+                const projectName = document.getElementById('editProjectName').value;
+                const projectNumber = document.getElementById('editProjectNumber').value;
+                const projectStartDate = document.getElementById('editProjectStartDate').value;
+                const projectEndDate = document.getElementById('editProjectEndDate').value;
+                const projectType = document.getElementById('editProjectType').value;
+                const personalRank = document.getElementById('editPersonalRank').value;
+                const approvalDepartment = document.getElementById('editApprovalDepartment').value;
+                const funding = document.getElementById('editFunding').value;
+                
+                if (projectName && projectNumber && projectStartDate && projectEndDate && projectType && personalRank && approvalDepartment && funding) {
+                    const index = researchRecords.findIndex(item => item.id === currentEditId);
+                    if (index !== -1) {
+                        researchRecords[index] = {
+                            id: currentEditId,
+                            projectName: projectName,
+                            projectNumber: projectNumber,
+                            projectStartDate: projectStartDate,
+                            projectEndDate: projectEndDate,
+                            projectType: projectType,
+                            personalRank: personalRank,
+                            approvalDepartment: approvalDepartment,
+                            funding: parseFloat(funding)
+                        };
+                        saveToLocalStorage();
+                        renderResearchRecords();
+                        alert('科研记录更新成功！');
+                        $('#editResearchRecordModal').modal('hide');
+                        currentEditId = null;
+                    }
+                } else {
+                    alert('请填写所有必填字段');
+                }
+            }
+        }
+
+        // 添加科研记录
+        function addResearchRecord() {
+            const projectName = document.getElementById('projectName').value;
+            const projectNumber = document.getElementById('projectNumber').value;
+            const projectStartDate = document.getElementById('projectStartDate').value;
+            const projectEndDate = document.getElementById('projectEndDate').value;
+            const projectType = document.getElementById('projectType').value;
+            const personalRank = document.getElementById('personalRank').value;
+            const approvalDepartment = document.getElementById('approvalDepartment').value;
+            const funding = document.getElementById('funding').value;
+            
+            if (projectName && projectNumber && projectStartDate && projectEndDate && projectType && personalRank && approvalDepartment && funding) {
+                const newRecord = {
+                    id: Date.now(),
+                    projectName: projectName,
+                    projectNumber: projectNumber,
+                    projectStartDate: projectStartDate,
+                    projectEndDate: projectEndDate,
+                    projectType: projectType,
+                    personalRank: personalRank,
+                    approvalDepartment: approvalDepartment,
+                    funding: parseFloat(funding)
+                };
+                
+                researchRecords.push(newRecord);
+                saveToLocalStorage();
+                renderResearchRecords();
+                alert('科研记录保存成功！');
+                $('#addResearchRecordModal').modal('hide');
+                document.getElementById('addResearchRecordForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索科研记录
+        function searchResearch() {
+            const searchTerm = document.getElementById('researchSearch').value.toLowerCase();
+            const filteredData = researchRecords.filter(item => 
+                item.projectName.toLowerCase().includes(searchTerm)
+            );
+            
+            const table = document.getElementById('researchRecordList');
+            table.innerHTML = '';
+            
+            if (filteredData.length === 0) {
+                table.innerHTML = '<tr><td colspan="8" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            filteredData.forEach(item => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${item.projectName}</td>
+                    <td>${item.projectNumber}</td>
+                    <td>${item.projectStartDate} 至 ${item.projectEndDate}</td>
+                    <td>${item.projectType}</td>
+                    <td>${item.personalRank}</td>
+                    <td>${item.approvalDepartment}</td>
+                    <td>${item.funding}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editResearchRecord(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteResearchRecord(${item.id})">删除</button>
+                    </td>
+                `;
+                table.appendChild(newRow);
+            });
+        }
+    </script>
+</body>
+</html>

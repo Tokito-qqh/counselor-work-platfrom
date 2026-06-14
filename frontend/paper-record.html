@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 论文成果</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>论文成果</h2>
+                        <p>辅导员记录本学期自己的论文成果，包括论文题目，出版日期，所属单位，ISSN号，CN号等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加论文记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addPaperRecordModal">
+                            添加论文记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="paperSearch" placeholder="搜索论文题目">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchPapers()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 论文记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                论文记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>论文题目</th>
+                                                <th>出版日期</th>
+                                                <th>所属单位</th>
+                                                <th>ISSN号</th>
+                                                <th>CN号</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="paperRecordList">
+                                            <tr>
+                                                <td>高校辅导员职业发展路径研究</td>
+                                                <td>2023-08-15</td>
+                                                <td>学校教育学院</td>
+                                                <td>1001-2000</td>
+                                                <td>CN11-1234/G4</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>大学生心理健康教育方法创新</td>
+                                                <td>2023-06-10</td>
+                                                <td>学校心理中心</td>
+                                                <td>2001-3000</td>
+                                                <td>CN12-5678/G4</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加论文记录模态框 -->
+    <div class="modal fade" id="addPaperRecordModal" tabindex="-1" role="dialog" aria-labelledby="addPaperRecordModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addPaperRecordModalLabel">添加论文记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPaperRecordForm">
+                        <div class="form-group">
+                            <label for="paperTitle">论文题目</label>
+                            <input type="text" class="form-control" id="paperTitle" placeholder="请输入论文题目" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="publishDate">出版日期</label>
+                            <input type="date" class="form-control" id="publishDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="affiliatedUnit">所属单位</label>
+                            <input type="text" class="form-control" id="affiliatedUnit" placeholder="请输入所属单位" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="issnNumber">ISSN号</label>
+                            <input type="text" class="form-control" id="issnNumber" placeholder="请输入ISSN号" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cnNumber">CN号</label>
+                            <input type="text" class="form-control" id="cnNumber" placeholder="请输入CN号" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addPaperRecord()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑论文记录模态框 -->
+    <div class="modal fade" id="editPaperRecordModal" tabindex="-1" role="dialog" aria-labelledby="editPaperRecordModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editPaperRecordModalLabel">编辑论文记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editPaperRecordForm">
+                        <div class="form-group">
+                            <label for="editPaperTitle">论文题目</label>
+                            <input type="text" class="form-control" id="editPaperTitle" placeholder="请输入论文题目" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editPublishDate">出版日期</label>
+                            <input type="date" class="form-control" id="editPublishDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAffiliatedUnit">所属单位</label>
+                            <input type="text" class="form-control" id="editAffiliatedUnit" placeholder="请输入所属单位" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editIssnNumber">ISSN号</label>
+                            <input type="text" class="form-control" id="editIssnNumber" placeholder="请输入ISSN号" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCnNumber">CN号</label>
+                            <input type="text" class="form-control" id="editCnNumber" placeholder="请输入CN号" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updatePaperRecord()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let paperRecords = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'paper_records';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPaperRecords();
+        });
+        
+        // 加载论文记录数据
+        function loadPaperRecords() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                paperRecords = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                paperRecords = [
+                    {id: 1, paperTitle: '高校辅导员职业发展路径研究', publishDate: '2023-08-15', affiliatedUnit: '学校教育学院', issnNumber: '1001-2000', cnNumber: 'CN11-1234/G4'},
+                    {id: 2, paperTitle: '大学生心理健康教育方法创新', publishDate: '2023-06-10', affiliatedUnit: '学校心理中心', issnNumber: '2001-3000', cnNumber: 'CN12-5678/G4'}
+                ];
+                saveToLocalStorage();
+            }
+            renderPaperRecords();
+        }
+        
+        // 保存数据到localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(paperRecords));
+        }
+        
+        // 渲染论文记录列表
+        function renderPaperRecords() {
+            const table = document.getElementById('paperRecordList');
+            table.innerHTML = '';
+            
+            paperRecords.forEach(item => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${item.paperTitle}</td>
+                    <td>${item.publishDate}</td>
+                    <td>${item.affiliatedUnit}</td>
+                    <td>${item.issnNumber}</td>
+                    <td>${item.cnNumber}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editPaperRecord(${item.id})")">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deletePaperRecord(${item.id})")">删除</button>
+                    </td>
+                `;
+                table.appendChild(newRow);
+            });
+        }
+
+        // 删除记录
+        function deletePaperRecord(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                paperRecords = paperRecords.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderPaperRecords();
+                alert('记录删除成功！');
+            }
+        }
+
+        // 兼容旧的删除函数
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < paperRecords.length) {
+                deletePaperRecord(paperRecords[index].id);
+            }
+        }
+
+        // 编辑记录
+        function editPaperRecord(id) {
+            const item = paperRecords.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                // 填充编辑表单
+                document.getElementById('editPaperTitle').value = item.paperTitle;
+                document.getElementById('editPublishDate').value = item.publishDate;
+                document.getElementById('editAffiliatedUnit').value = item.affiliatedUnit;
+                document.getElementById('editIssnNumber').value = item.issnNumber;
+                document.getElementById('editCnNumber').value = item.cnNumber;
+                
+                // 打开编辑模态框
+                $('#editPaperRecordModal').modal('show');
+            }
+        }
+
+        // 兼容旧的编辑函数
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < paperRecords.length) {
+                editPaperRecord(paperRecords[index].id);
+            }
+        }
+
+        // 更新论文记录
+        function updatePaperRecord() {
+            if (currentEditId) {
+                const paperTitle = document.getElementById('editPaperTitle').value;
+                const publishDate = document.getElementById('editPublishDate').value;
+                const affiliatedUnit = document.getElementById('editAffiliatedUnit').value;
+                const issnNumber = document.getElementById('editIssnNumber').value;
+                const cnNumber = document.getElementById('editCnNumber').value;
+                
+                if (paperTitle && publishDate && affiliatedUnit && issnNumber && cnNumber) {
+                    const index = paperRecords.findIndex(item => item.id === currentEditId);
+                    if (index !== -1) {
+                        paperRecords[index] = {
+                            id: currentEditId,
+                            paperTitle: paperTitle,
+                            publishDate: publishDate,
+                            affiliatedUnit: affiliatedUnit,
+                            issnNumber: issnNumber,
+                            cnNumber: cnNumber
+                        };
+                        saveToLocalStorage();
+                        renderPaperRecords();
+                        alert('论文记录更新成功！');
+                        $('#editPaperRecordModal').modal('hide');
+                        currentEditId = null;
+                    }
+                } else {
+                    alert('请填写所有必填字段');
+                }
+            }
+        }
+
+        // 添加论文记录
+        function addPaperRecord() {
+            const paperTitle = document.getElementById('paperTitle').value;
+            const publishDate = document.getElementById('publishDate').value;
+            const affiliatedUnit = document.getElementById('affiliatedUnit').value;
+            const issnNumber = document.getElementById('issnNumber').value;
+            const cnNumber = document.getElementById('cnNumber').value;
+            
+            if (paperTitle && publishDate && affiliatedUnit && issnNumber && cnNumber) {
+                const newRecord = {
+                    id: Date.now(),
+                    paperTitle: paperTitle,
+                    publishDate: publishDate,
+                    affiliatedUnit: affiliatedUnit,
+                    issnNumber: issnNumber,
+                    cnNumber: cnNumber
+                };
+                
+                paperRecords.push(newRecord);
+                saveToLocalStorage();
+                renderPaperRecords();
+                alert('论文记录保存成功！');
+                $('#addPaperRecordModal').modal('hide');
+                document.getElementById('addPaperRecordForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索论文记录
+        function searchPapers() {
+            const searchTerm = document.getElementById('paperSearch').value.toLowerCase();
+            const filteredData = paperRecords.filter(item => 
+                item.paperTitle.toLowerCase().includes(searchTerm)
+            );
+            
+            const table = document.getElementById('paperRecordList');
+            table.innerHTML = '';
+            
+            if (filteredData.length === 0) {
+                table.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            filteredData.forEach(item => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${item.paperTitle}</td>
+                    <td>${item.publishDate}</td>
+                    <td>${item.affiliatedUnit}</td>
+                    <td>${item.issnNumber}</td>
+                    <td>${item.cnNumber}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editPaperRecord(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deletePaperRecord(${item.id})">删除</button>
+                    </td>
+                `;
+                table.appendChild(newRow);
+            });
+        }
+    </script>
+</body>
+</html>

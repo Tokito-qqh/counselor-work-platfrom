@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 任课教师联系</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>任课教师联系</h2>
+                        <p>记录与任课教师的联系情况，包括联系时间、方式、内容等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加联系记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addTeacherContactModal">
+                            添加联系记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="teacherSearch" placeholder="搜索教师姓名">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchTeachers()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                联系记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>教师姓名</th>
+                                                <th>联系时间</th>
+                                                <th>联系方式</th>
+                                                <th>联系内容</th>
+                                                <th>处理意见</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="teacherContactList">
+                                            <tr>
+                                                <td>王老师</td>
+                                                <td>2023-10-15</td>
+                                                <td>电话</td>
+                                                <td>学生学习情况交流</td>
+                                                <td>共同关注学生学习</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>李老师</td>
+                                                <td>2023-10-10</td>
+                                                <td>邮件</td>
+                                                <td>学生课堂表现反馈</td>
+                                                <td>加强课堂管理</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>张老师</td>
+                                                <td>2023-09-30</td>
+                                                <td>面对面</td>
+                                                <td>学生心理状态沟通</td>
+                                                <td>共同关注学生心理健康</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加联系记录模态框 -->
+    <div class="modal fade" id="addTeacherContactModal" tabindex="-1" role="dialog" aria-labelledby="addTeacherContactModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addTeacherContactModalLabel">添加联系记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTeacherContactForm">
+                        <div class="form-group">
+                            <label for="teacherName">教师姓名</label>
+                            <input type="text" class="form-control" id="teacherName" placeholder="请输入教师姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactDate">联系时间</label>
+                            <input type="date" class="form-control" id="contactDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMethod">联系方式</label>
+                            <select class="form-control" id="contactMethod" required>
+                                <option value="">请选择联系方式</option>
+                                <option value="电话">电话</option>
+                                <option value="邮件">邮件</option>
+                                <option value="面对面">面对面</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactContent">联系内容</label>
+                            <textarea class="form-control" id="contactContent" rows="3" placeholder="请输入联系内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="handlingSuggestion">处理意见</label>
+                            <textarea class="form-control" id="handlingSuggestion" rows="3" placeholder="请输入处理意见" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addTeacherContact()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑联系记录模态框 -->
+    <div class="modal fade" id="editTeacherContactModal" tabindex="-1" role="dialog" aria-labelledby="editTeacherContactModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editTeacherContactModalLabel">编辑联系记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editTeacherContactForm">
+                        <div class="form-group">
+                            <label for="editTeacherName">教师姓名</label>
+                            <input type="text" class="form-control" id="editTeacherName" placeholder="请输入教师姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editContactDate">联系时间</label>
+                            <input type="date" class="form-control" id="editContactDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editContactMethod">联系方式</label>
+                            <select class="form-control" id="editContactMethod" required>
+                                <option value="">请选择联系方式</option>
+                                <option value="电话">电话</option>
+                                <option value="邮件">邮件</option>
+                                <option value="面对面">面对面</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editContactContent">联系内容</label>
+                            <textarea class="form-control" id="editContactContent" rows="3" placeholder="请输入联系内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="editHandlingSuggestion">处理意见</label>
+                            <textarea class="form-control" id="editHandlingSuggestion" rows="3" placeholder="请输入处理意见" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateTeacherContact()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let teacherContacts = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'teacher_contacts';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTeacherContacts();
+        });
+        
+        // 加载联系记录数据
+        function loadTeacherContacts() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                teacherContacts = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                teacherContacts = [
+                    {id: 1, teacherName: '王老师', contactDate: '2023-10-15', contactMethod: '电话', contactContent: '学生学习情况交流', handlingSuggestion: '共同关注学生学习'},
+                    {id: 2, teacherName: '李老师', contactDate: '2023-10-10', contactMethod: '邮件', contactContent: '学生课堂表现反馈', handlingSuggestion: '加强课堂管理'},
+                    {id: 3, teacherName: '张老师', contactDate: '2023-09-30', contactMethod: '面对面', contactContent: '学生心理状态沟通', handlingSuggestion: '共同关注学生心理健康'}
+                ];
+                saveToLocalStorage();
+            }
+            renderTeacherContacts();
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(teacherContacts));
+        }
+        
+        // 渲染联系记录列表
+        function renderTeacherContacts(filteredData = null) {
+            const data = filteredData || teacherContacts;
+            const list = document.getElementById('teacherContactList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            if (data.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.teacherName}</td>
+                    <td>${item.contactDate}</td>
+                    <td>${item.contactMethod}</td>
+                    <td>${item.contactContent}</td>
+                    <td>${item.handlingSuggestion}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editTeacherContact(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTeacherContact(${item.id})">删除</button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // 删除记录
+        function deleteTeacherContact(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                teacherContacts = teacherContacts.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderTeacherContacts();
+                alert('记录删除成功！');
+            }
+        }
+        
+        // 删除记录（兼容旧代码）
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < teacherContacts.length) {
+                deleteTeacherContact(teacherContacts[index].id);
+            }
+        }
+
+        // 编辑记录
+        function editTeacherContact(id) {
+            const item = teacherContacts.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                document.getElementById('editTeacherName').value = item.teacherName;
+                document.getElementById('editContactDate').value = item.contactDate;
+                document.getElementById('editContactMethod').value = item.contactMethod;
+                document.getElementById('editContactContent').value = item.contactContent;
+                document.getElementById('editHandlingSuggestion').value = item.handlingSuggestion;
+                $('#editTeacherContactModal').modal('show');
+            }
+        }
+        
+        // 编辑记录（兼容旧代码）
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < teacherContacts.length) {
+                editTeacherContact(teacherContacts[index].id);
+            }
+        }
+
+        // 更新联系记录
+        function updateTeacherContact() {
+            if (!currentEditId) return;
+            
+            const teacherName = document.getElementById('editTeacherName').value;
+            const contactDate = document.getElementById('editContactDate').value;
+            const contactMethod = document.getElementById('editContactMethod').value;
+            const contactContent = document.getElementById('editContactContent').value;
+            const handlingSuggestion = document.getElementById('editHandlingSuggestion').value;
+            
+            if (teacherName && contactDate && contactMethod && contactContent && handlingSuggestion) {
+                const index = teacherContacts.findIndex(i => i.id === currentEditId);
+                if (index !== -1) {
+                    teacherContacts[index] = {
+                        ...teacherContacts[index],
+                        teacherName,
+                        contactDate,
+                        contactMethod,
+                        contactContent,
+                        handlingSuggestion
+                    };
+                    saveToLocalStorage();
+                    renderTeacherContacts();
+                    alert('联系记录更新成功！');
+                    $('#editTeacherContactModal').modal('hide');
+                }
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 添加联系记录
+        function addTeacherContact() {
+            const teacherName = document.getElementById('teacherName').value;
+            const contactDate = document.getElementById('contactDate').value;
+            const contactMethod = document.getElementById('contactMethod').value;
+            const contactContent = document.getElementById('contactContent').value;
+            const handlingSuggestion = document.getElementById('handlingSuggestion').value;
+            
+            if (teacherName && contactDate && contactMethod && contactContent && handlingSuggestion) {
+                const newItem = {
+                    id: Date.now(),
+                    teacherName,
+                    contactDate,
+                    contactMethod,
+                    contactContent,
+                    handlingSuggestion
+                };
+                
+                teacherContacts.push(newItem);
+                saveToLocalStorage();
+                renderTeacherContacts();
+                alert('联系记录保存成功！');
+                $('#addTeacherContactModal').modal('hide');
+                document.getElementById('addTeacherContactForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索教师联系记录
+        function searchTeachers() {
+            const searchTerm = document.getElementById('teacherSearch').value.toLowerCase();
+            const filteredData = teacherContacts.filter(item => 
+                item.teacherName.toLowerCase().includes(searchTerm)
+            );
+            renderTeacherContacts(filteredData);
+        }
+    </script>
+</body>
+</html>

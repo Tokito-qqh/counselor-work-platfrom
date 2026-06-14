@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 值班记录</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>值班记录</h2>
+                        <p>记录值班情况，包括值班日期、值班时间、值班人员、值班内容等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加值班记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addDutyRecordModal">
+                            添加值班记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="dutySearch" placeholder="搜索值班人员">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchDuties()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 值班记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                值班记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>值班日期</th>
+                                                <th>值班时间</th>
+                                                <th>值班人员</th>
+                                                <th>值班内容</th>
+                                                <th>备注</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dutyRecordList">
+                                            <tr>
+                                                <td>2023-10-20</td>
+                                                <td>08:00-17:00</td>
+                                                <td>张老师</td>
+                                                <td>日常值班</td>
+                                                <td>无</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2023-10-19</td>
+                                                <td>08:00-17:00</td>
+                                                <td>李老师</td>
+                                                <td>日常值班</td>
+                                                <td>无</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2023-10-18</td>
+                                                <td>08:00-17:00</td>
+                                                <td>王老师</td>
+                                                <td>日常值班</td>
+                                                <td>无</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加值班记录模态框 -->
+    <div class="modal fade" id="addDutyRecordModal" tabindex="-1" role="dialog" aria-labelledby="addDutyRecordModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addDutyRecordModalLabel">添加值班记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addDutyRecordForm">
+                        <div class="form-group">
+                            <label for="dutyDate">值班日期</label>
+                            <input type="date" class="form-control" id="dutyDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dutyTime">值班时间</label>
+                            <input type="text" class="form-control" id="dutyTime" placeholder="请输入值班时间，如：08:00-17:00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dutyPerson">值班人员</label>
+                            <input type="text" class="form-control" id="dutyPerson" placeholder="请输入值班人员" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dutyContent">值班内容</label>
+                            <textarea class="form-control" id="dutyContent" rows="3" placeholder="请输入值班内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="dutyRemark">备注</label>
+                            <textarea class="form-control" id="dutyRemark" rows="2" placeholder="请输入备注"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addDutyRecord()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑值班记录模态框 -->
+    <div class="modal fade" id="editDutyRecordModal" tabindex="-1" role="dialog" aria-labelledby="editDutyRecordModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editDutyRecordModalLabel">编辑值班记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editDutyRecordForm">
+                        <div class="form-group">
+                            <label for="editDutyDate">值班日期</label>
+                            <input type="date" class="form-control" id="editDutyDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDutyTime">值班时间</label>
+                            <input type="text" class="form-control" id="editDutyTime" placeholder="请输入值班时间，如：08:00-17:00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDutyPerson">值班人员</label>
+                            <input type="text" class="form-control" id="editDutyPerson" placeholder="请输入值班人员" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDutyContent">值班内容</label>
+                            <textarea class="form-control" id="editDutyContent" rows="3" placeholder="请输入值班内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDutyRemark">备注</label>
+                            <textarea class="form-control" id="editDutyRemark" rows="2" placeholder="请输入备注"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateDutyRecord()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let dutyRecords = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'duty_records';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDutyRecords();
+        });
+        
+        // 加载值班记录数据
+        function loadDutyRecords() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                dutyRecords = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                dutyRecords = [
+                    {id: 1, dutyDate: '2023-10-20', dutyTime: '08:00-17:00', dutyPerson: '张老师', dutyContent: '日常值班', dutyRemark: '无'},
+                    {id: 2, dutyDate: '2023-10-19', dutyTime: '08:00-17:00', dutyPerson: '李老师', dutyContent: '日常值班', dutyRemark: '无'},
+                    {id: 3, dutyDate: '2023-10-18', dutyTime: '08:00-17:00', dutyPerson: '王老师', dutyContent: '日常值班', dutyRemark: '无'}
+                ];
+                saveToLocalStorage();
+            }
+            renderDutyRecords();
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dutyRecords));
+        }
+        
+        // 渲染值班记录列表
+        function renderDutyRecords(filteredData = null) {
+            const data = filteredData || dutyRecords;
+            const list = document.getElementById('dutyRecordList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            if (data.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.dutyDate}</td>
+                    <td>${item.dutyTime}</td>
+                    <td>${item.dutyPerson}</td>
+                    <td>${item.dutyContent}</td>
+                    <td>${item.dutyRemark || '无'}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editDutyRecord(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteDutyRecord(${item.id})">删除</button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+        
+        // 删除记录
+        function deleteDutyRecord(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                dutyRecords = dutyRecords.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderDutyRecords();
+                alert('记录删除成功！');
+            }
+        }
+        
+        // 兼容旧的删除函数
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < dutyRecords.length) {
+                deleteDutyRecord(dutyRecords[index].id);
+            }
+        }
+        
+        // 编辑记录
+        function editDutyRecord(id) {
+            const item = dutyRecords.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                document.getElementById('editDutyDate').value = item.dutyDate;
+                document.getElementById('editDutyTime').value = item.dutyTime;
+                document.getElementById('editDutyPerson').value = item.dutyPerson;
+                document.getElementById('editDutyContent').value = item.dutyContent;
+                document.getElementById('editDutyRemark').value = item.dutyRemark || '';
+                $('#editDutyRecordModal').modal('show');
+            }
+        }
+        
+        // 兼容旧的编辑函数
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < dutyRecords.length) {
+                editDutyRecord(dutyRecords[index].id);
+            }
+        }
+        
+        // 更新值班记录
+        function updateDutyRecord() {
+            if (!currentEditId) return;
+            
+            const dutyDate = document.getElementById('editDutyDate').value;
+            const dutyTime = document.getElementById('editDutyTime').value;
+            const dutyPerson = document.getElementById('editDutyPerson').value;
+            const dutyContent = document.getElementById('editDutyContent').value;
+            const dutyRemark = document.getElementById('editDutyRemark').value;
+            
+            if (dutyDate && dutyTime && dutyPerson && dutyContent) {
+                const index = dutyRecords.findIndex(i => i.id === currentEditId);
+                if (index !== -1) {
+                    dutyRecords[index] = {
+                        ...dutyRecords[index],
+                        dutyDate,
+                        dutyTime,
+                        dutyPerson,
+                        dutyContent,
+                        dutyRemark
+                    };
+                    saveToLocalStorage();
+                    renderDutyRecords();
+                    alert('值班记录更新成功！');
+                    $('#editDutyRecordModal').modal('hide');
+                }
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+        
+        // 添加值班记录
+        function addDutyRecord() {
+            const dutyDate = document.getElementById('dutyDate').value;
+            const dutyTime = document.getElementById('dutyTime').value;
+            const dutyPerson = document.getElementById('dutyPerson').value;
+            const dutyContent = document.getElementById('dutyContent').value;
+            const dutyRemark = document.getElementById('dutyRemark').value;
+            
+            if (dutyDate && dutyTime && dutyPerson && dutyContent) {
+                const newItem = {
+                    id: Date.now(),
+                    dutyDate,
+                    dutyTime,
+                    dutyPerson,
+                    dutyContent,
+                    dutyRemark
+                };
+                
+                dutyRecords.push(newItem);
+                saveToLocalStorage();
+                renderDutyRecords();
+                alert('值班记录保存成功！');
+                $('#addDutyRecordModal').modal('hide');
+                document.getElementById('addDutyRecordForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索值班记录
+        function searchDuties() {
+            const searchTerm = document.getElementById('dutySearch').value.toLowerCase();
+            const filteredData = dutyRecords.filter(item => 
+                item.dutyPerson.toLowerCase().includes(searchTerm)
+            );
+            renderDutyRecords(filteredData);
+        }
+    </script>
+</body>
+</html>

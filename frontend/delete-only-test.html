@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>删除功能专门测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #d32f2f;
+        }
+        .log {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>删除功能专门测试</h1>
+    <p>点击下方按钮测试删除功能：</p>
+    
+    <button onclick="testDelete(1)">删除记录 1</button>
+    <button onclick="testDelete(2)">删除记录 2</button>
+    <button onclick="testDelete(3)">删除记录 3</button>
+    
+    <div class="log" id="log">操作日志：
+</div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+            console.log(message);
+        }
+
+        function testDelete(id) {
+            log(`删除按钮被点击，记录ID: ${id}`);
+            
+            // 测试confirm函数
+            log('调用confirm函数...');
+            const confirmed = confirm('确定要删除这条记录吗？');
+            log(`confirm结果: ${confirmed}`);
+            
+            if (confirmed) {
+                log('用户确认删除');
+                
+                // 测试alert函数
+                log('调用alert函数...');
+                alert('记录删除成功！');
+                log('alert函数执行完成');
+                
+                // 测试location.reload
+                log('准备刷新页面...');
+                // 延迟1秒后刷新，以便看到日志
+                setTimeout(() => {
+                    log('执行location.reload()');
+                    location.reload();
+                }, 1000);
+            } else {
+                log('用户取消删除');
+            }
+        }
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            log('页面加载完成，JavaScript已准备就绪');
+            log('测试页面：http://localhost:3000/delete-only-test.html');
+        };
+    </script>
+</body>
+</html>

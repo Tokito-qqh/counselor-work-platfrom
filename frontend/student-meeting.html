@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 学生会议</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>学生会议</h2>
+                        <p>记录学生会议情况，包括会议主题、会议时间、参会人员、会议内容等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加会议记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addStudentMeetingModal">
+                            添加会议记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="meetingSearch" placeholder="搜索会议主题">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchMeetings()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 会议记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                会议记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>会议主题</th>
+                                                <th>会议时间</th>
+                                                <th>参会人员</th>
+                                                <th>会议内容</th>
+                                                <th>会议地点</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="studentMeetingList">
+                                            <tr>
+                                                <td>班级干部会议</td>
+                                                <td>2023-10-20</td>
+                                                <td>班长、团支书、学习委员</td>
+                                                <td>讨论班级事务</td>
+                                                <td>教室</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>学生代表会议</td>
+                                                <td>2023-10-15</td>
+                                                <td>各宿舍代表</td>
+                                                <td>收集学生意见</td>
+                                                <td>会议室</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>入党积极分子会议</td>
+                                                <td>2023-10-10</td>
+                                                <td>入党积极分子</td>
+                                                <td>党课学习</td>
+                                                <td>党员活动室</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加会议记录模态框 -->
+    <div class="modal fade" id="addStudentMeetingModal" tabindex="-1" role="dialog" aria-labelledby="addStudentMeetingModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addStudentMeetingModalLabel">添加会议记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addStudentMeetingForm">
+                        <div class="form-group">
+                            <label for="meetingTopic">会议主题</label>
+                            <input type="text" class="form-control" id="meetingTopic" placeholder="请输入会议主题" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingDate">会议时间</label>
+                            <input type="date" class="form-control" id="meetingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendees">参会人员</label>
+                            <input type="text" class="form-control" id="attendees" placeholder="请输入参会人员" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingContent">会议内容</label>
+                            <textarea class="form-control" id="meetingContent" rows="3" placeholder="请输入会议内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingLocation">会议地点</label>
+                            <input type="text" class="form-control" id="meetingLocation" placeholder="请输入会议地点" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addStudentMeeting()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑会议记录模态框 -->
+    <div class="modal fade" id="editStudentMeetingModal" tabindex="-1" role="dialog" aria-labelledby="editStudentMeetingModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editStudentMeetingModalLabel">编辑会议记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editStudentMeetingForm">
+                        <div class="form-group">
+                            <label for="editMeetingTopic">会议主题</label>
+                            <input type="text" class="form-control" id="editMeetingTopic" placeholder="请输入会议主题" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMeetingDate">会议时间</label>
+                            <input type="date" class="form-control" id="editMeetingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAttendees">参会人员</label>
+                            <input type="text" class="form-control" id="editAttendees" placeholder="请输入参会人员" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMeetingContent">会议内容</label>
+                            <textarea class="form-control" id="editMeetingContent" rows="3" placeholder="请输入会议内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMeetingLocation">会议地点</label>
+                            <input type="text" class="form-control" id="editMeetingLocation" placeholder="请输入会议地点" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateStudentMeeting()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let studentMeetings = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'student_meetings';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStudentMeetings();
+        });
+        
+        // 加载会议记录数据
+        function loadStudentMeetings() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                studentMeetings = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                studentMeetings = [
+                    {id: 1, meetingTopic: '班级干部会议', meetingDate: '2023-10-20', attendees: '班长、团支书、学习委员', meetingContent: '讨论班级事务', meetingLocation: '教室'},
+                    {id: 2, meetingTopic: '学生代表会议', meetingDate: '2023-10-15', attendees: '各宿舍代表', meetingContent: '收集学生意见', meetingLocation: '会议室'},
+                    {id: 3, meetingTopic: '入党积极分子会议', meetingDate: '2023-10-10', attendees: '入党积极分子', meetingContent: '党课学习', meetingLocation: '党员活动室'}
+                ];
+                saveToLocalStorage();
+            }
+            renderStudentMeetings();
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(studentMeetings));
+        }
+        
+        // 渲染会议记录列表
+        function renderStudentMeetings(filteredData = null) {
+            const data = filteredData || studentMeetings;
+            const list = document.getElementById('studentMeetingList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            if (data.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.meetingTopic}</td>
+                    <td>${item.meetingDate}</td>
+                    <td>${item.attendees}</td>
+                    <td>${item.meetingContent}</td>
+                    <td>${item.meetingLocation}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editStudentMeeting(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteStudentMeeting(${item.id})">删除</button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+        
+        // 删除记录
+        function deleteStudentMeeting(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                studentMeetings = studentMeetings.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderStudentMeetings();
+                alert('记录删除成功！');
+            }
+        }
+        
+        // 兼容旧的删除函数
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < studentMeetings.length) {
+                deleteStudentMeeting(studentMeetings[index].id);
+            }
+        }
+        
+        // 编辑记录
+        function editStudentMeeting(id) {
+            const item = studentMeetings.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                document.getElementById('editMeetingTopic').value = item.meetingTopic;
+                document.getElementById('editMeetingDate').value = item.meetingDate;
+                document.getElementById('editAttendees').value = item.attendees;
+                document.getElementById('editMeetingContent').value = item.meetingContent;
+                document.getElementById('editMeetingLocation').value = item.meetingLocation;
+                $('#editStudentMeetingModal').modal('show');
+            }
+        }
+        
+        // 兼容旧的编辑函数
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < studentMeetings.length) {
+                editStudentMeeting(studentMeetings[index].id);
+            }
+        }
+        
+        // 更新会议记录
+        function updateStudentMeeting() {
+            if (!currentEditId) return;
+            
+            const meetingTopic = document.getElementById('editMeetingTopic').value;
+            const meetingDate = document.getElementById('editMeetingDate').value;
+            const attendees = document.getElementById('editAttendees').value;
+            const meetingContent = document.getElementById('editMeetingContent').value;
+            const meetingLocation = document.getElementById('editMeetingLocation').value;
+            
+            if (meetingTopic && meetingDate && attendees && meetingContent && meetingLocation) {
+                const index = studentMeetings.findIndex(i => i.id === currentEditId);
+                if (index !== -1) {
+                    studentMeetings[index] = {
+                        ...studentMeetings[index],
+                        meetingTopic,
+                        meetingDate,
+                        attendees,
+                        meetingContent,
+                        meetingLocation
+                    };
+                    saveToLocalStorage();
+                    renderStudentMeetings();
+                    alert('会议记录更新成功！');
+                    $('#editStudentMeetingModal').modal('hide');
+                }
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+        
+        // 添加会议记录
+        function addStudentMeeting() {
+            const meetingTopic = document.getElementById('meetingTopic').value;
+            const meetingDate = document.getElementById('meetingDate').value;
+            const attendees = document.getElementById('attendees').value;
+            const meetingContent = document.getElementById('meetingContent').value;
+            const meetingLocation = document.getElementById('meetingLocation').value;
+            
+            if (meetingTopic && meetingDate && attendees && meetingContent && meetingLocation) {
+                const newItem = {
+                    id: Date.now(),
+                    meetingTopic,
+                    meetingDate,
+                    attendees,
+                    meetingContent,
+                    meetingLocation
+                };
+                
+                studentMeetings.push(newItem);
+                saveToLocalStorage();
+                renderStudentMeetings();
+                alert('会议记录保存成功！');
+                $('#addStudentMeetingModal').modal('hide');
+                document.getElementById('addStudentMeetingForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索会议记录
+        function searchMeetings() {
+            const searchTerm = document.getElementById('meetingSearch').value.toLowerCase();
+            const filteredData = studentMeetings.filter(item => 
+                item.meetingTopic.toLowerCase().includes(searchTerm)
+            );
+            renderStudentMeetings(filteredData);
+        }
+    </script>
+</body>
+</html>

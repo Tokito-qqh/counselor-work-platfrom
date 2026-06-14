@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 工作手册</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+        .manual-content {
+            background-color: white;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .manual-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .manual-section {
+            margin-bottom: 30px;
+        }
+        .manual-section h3 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .manual-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .manual-section table th,
+        .manual-section table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .manual-section table th {
+            background-color: #f2f2f2;
+        }
+        @media print {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                width: 100%;
+                padding: 0;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+            }
+            .manual-content {
+                box-shadow: none;
+                padding: 0;
+            }
+            .btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>工作手册</h2>
+                        <p>根据辅导员所填内容，生成本学期的辅导员工作手册，供存档、打印输出之用。</p>
+                    </div>
+                </div>
+                
+                <!-- 生成工作手册按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" onclick="generateManual()">
+                            生成工作手册
+                        </button>
+                        <button type="button" class="btn btn-success ml-2" onclick="window.print()">
+                            打印工作手册
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 工作手册内容 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                辅导员工作手册
+                            </div>
+                            <div class="card-body">
+                                <div class="manual-content" id="manualContent">
+                                    <div class="manual-header">
+                                        <h1>辅导员工作手册</h1>
+                                        <p>学期：2023-2024学年第一学期</p>
+                                        <p>辅导员：XXX</p>
+                                        <p>生成日期：2023-12-31</p>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>一、年度计划与总结</h3>
+                                        <p>（此处将显示年度计划与总结内容）</p>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>二、学生访谈记录</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>学生姓名</th>
+                                                    <th>访谈时间</th>
+                                                    <th>访谈地点</th>
+                                                    <th>访谈内容</th>
+                                                    <th>备注</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="studentInterviewTable">
+                                                <tr>
+                                                    <td>张三</td>
+                                                    <td>2023-10-15</td>
+                                                    <td>办公室</td>
+                                                    <td>学习困难</td>
+                                                    <td>已解决</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>三、家长访谈</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>家长姓名</th>
+                                                    <th>学生姓名</th>
+                                                    <th>访谈时间</th>
+                                                    <th>访谈方式</th>
+                                                    <th>访谈内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="parentInterviewTable">
+                                                <tr>
+                                                    <td>张父</td>
+                                                    <td>张三</td>
+                                                    <td>2023-10-20</td>
+                                                    <td>电话</td>
+                                                    <td>学生学习情况</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>四、任课教师联系</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>教师姓名</th>
+                                                    <th>联系时间</th>
+                                                    <th>联系方式</th>
+                                                    <th>联系内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="teacherContactTable">
+                                                <tr>
+                                                    <td>李老师</td>
+                                                    <td>2023-10-25</td>
+                                                    <td>面谈</td>
+                                                    <td>学生上课情况</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>五、主题班会</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>班会主题</th>
+                                                    <th>班会时间</th>
+                                                    <th>参会人数</th>
+                                                    <th>班会内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="themeMeetingTable">
+                                                <tr>
+                                                    <td>安全意识教育</td>
+                                                    <td>2023-11-01</td>
+                                                    <td>45</td>
+                                                    <td>校园安全</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>六、听课记录</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>课程名称</th>
+                                                    <th>教师姓名</th>
+                                                    <th>听课时间</th>
+                                                    <th>听课地点</th>
+                                                    <th>听课评价</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="classRecordTable">
+                                                <tr>
+                                                    <td>高等数学</td>
+                                                    <td>王老师</td>
+                                                    <td>2023-11-05</td>
+                                                    <td>教室</td>
+                                                    <td>教学效果良好</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>七、职业生涯规划指导</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>学生姓名</th>
+                                                    <th>指导时间</th>
+                                                    <th>指导内容</th>
+                                                    <th>职业目标</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="careerGuidanceTable">
+                                                <tr>
+                                                    <td>李四</td>
+                                                    <td>2023-11-10</td>
+                                                    <td>职业规划</td>
+                                                    <td>软件工程师</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>八、集体获奖情况</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>获奖名称</th>
+                                                    <th>获奖时间</th>
+                                                    <th>获奖等级</th>
+                                                    <th>颁奖单位</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="classAwardTable">
+                                                <tr>
+                                                    <td>优秀班集体</td>
+                                                    <td>2023-09-01</td>
+                                                    <td>校级</td>
+                                                    <td>学校</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>九、学生会议</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>会议主题</th>
+                                                    <th>会议时间</th>
+                                                    <th>参会人员</th>
+                                                    <th>会议内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="studentMeetingTable">
+                                                <tr>
+                                                    <td>班级干部会议</td>
+                                                    <td>2023-11-15</td>
+                                                    <td>班干部</td>
+                                                    <td>班级事务</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十、值班记录</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>值班日期</th>
+                                                    <th>值班时间</th>
+                                                    <th>值班人员</th>
+                                                    <th>值班内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="dutyRecordTable">
+                                                <tr>
+                                                    <td>2023-11-20</td>
+                                                    <td>08:00-17:00</td>
+                                                    <td>XXX</td>
+                                                    <td>日常值班</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十一、晚点记录</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>日期</th>
+                                                    <th>班级</th>
+                                                    <th>应到人数</th>
+                                                    <th>实到人数</th>
+                                                    <th>未到学生</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="eveningRollCallTable">
+                                                <tr>
+                                                    <td>2023-11-25</td>
+                                                    <td>2021级计算机1班</td>
+                                                    <td>45</td>
+                                                    <td>45</td>
+                                                    <td>无</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十二、奖励情况</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>获奖名称</th>
+                                                    <th>获奖级别</th>
+                                                    <th>授予单位</th>
+                                                    <th>获奖时间</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="rewardRecordTable">
+                                                <tr>
+                                                    <td>优秀辅导员</td>
+                                                    <td>校级</td>
+                                                    <td>学校</td>
+                                                    <td>2023-09-01</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十三、培训学习</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>培训名称</th>
+                                                    <th>组织单位</th>
+                                                    <th>培训地点</th>
+                                                    <th>培训级别</th>
+                                                    <th>起止时间</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="trainingRecordTable">
+                                                <tr>
+                                                    <td>辅导员职业能力提升培训</td>
+                                                    <td>教育厅</td>
+                                                    <td>省会城市</td>
+                                                    <td>省级</td>
+                                                    <td>2023-08-01 至 2023-08-05</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十四、科研情况</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>项目名称</th>
+                                                    <th>项目编号</th>
+                                                    <th>项目类别</th>
+                                                    <th>本人位次</th>
+                                                    <th>批准部门</th>
+                                                    <th>实到经费</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="researchRecordTable">
+                                                <tr>
+                                                    <td>大学生心理健康教育研究</td>
+                                                    <td>2023001</td>
+                                                    <td>校级</td>
+                                                    <td>主持人</td>
+                                                    <td>学校科研处</td>
+                                                    <td>5000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十五、教学情况</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>课程名称</th>
+                                                    <th>课程性质</th>
+                                                    <th>课时量</th>
+                                                    <th>授课人数</th>
+                                                    <th>起止时间</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="teachingRecordTable">
+                                                <tr>
+                                                    <td>大学生职业生涯规划</td>
+                                                    <td>必修课</td>
+                                                    <td>32</td>
+                                                    <td>120</td>
+                                                    <td>2023-09-01 至 2023-12-31</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="manual-section">
+                                        <h3>十六、论文成果</h3>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>论文题目</th>
+                                                    <th>出版日期</th>
+                                                    <th>所属单位</th>
+                                                    <th>ISSN号</th>
+                                                    <th>CN号</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="paperRecordTable">
+                                                <tr>
+                                                    <td>高校辅导员职业发展路径研究</td>
+                                                    <td>2023-08-15</td>
+                                                    <td>学校教育学院</td>
+                                                    <td>1001-2000</td>
+                                                    <td>CN11-1234/G4</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 生成工作手册
+        function generateManual() {
+            // 模拟生成工作手册的过程
+            alert('工作手册生成成功！');
+            
+            // 更新生成日期
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.querySelector('.manual-header p:nth-child(4)').textContent = `生成日期：${formattedDate}`;
+            
+            // 这里可以添加实际的数据获取逻辑，从其他页面获取数据并填充到工作手册中
+            // 由于是前端演示，这里使用模拟数据
+        }
+    </script>
+</body>
+</html>

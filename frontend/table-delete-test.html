@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表格删除功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 5px 10px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <h1>表格删除功能测试</h1>
+    <p>点击表格中的删除按钮测试删除功能：</p>
+    
+    <table id="testTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="row1">
+                <td>1</td>
+                <td>测试项 1</td>
+                <td>
+                    <button onclick="deleteRow('row1')">删除</button>
+                </td>
+            </tr>
+            <tr id="row2">
+                <td>2</td>
+                <td>测试项 2</td>
+                <td>
+                    <button onclick="deleteRow('row2')">删除</button>
+                </td>
+            </tr>
+            <tr id="row3">
+                <td>3</td>
+                <td>测试项 3</td>
+                <td>
+                    <button onclick="deleteRow('row3')">删除</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function deleteRow(rowId) {
+            console.log('删除按钮被点击，行ID:', rowId);
+            if (confirm('确定要删除这条记录吗？')) {
+                console.log('用户确认删除');
+                // 模拟删除操作
+                const row = document.getElementById(rowId);
+                if (row) {
+                    row.remove();
+                    console.log('行已删除');
+                    alert('记录删除成功！');
+                }
+            } else {
+                console.log('用户取消删除');
+            }
+        }
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            console.log('页面加载完成，JavaScript已准备就绪');
+        };
+    </script>
+</body>
+</html>

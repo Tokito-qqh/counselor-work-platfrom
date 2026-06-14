@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 集体获奖情况</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>集体获奖情况</h2>
+                        <p>记录班级集体获奖情况，包括获奖名称、获奖时间、获奖等级、获奖类别等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加获奖记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addClassAwardModal">
+                            添加获奖记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="awardSearch" placeholder="搜索获奖名称">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchAwards()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 获奖记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                获奖记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>获奖名称</th>
+                                                <th>获奖时间</th>
+                                                <th>获奖等级</th>
+                                                <th>获奖类别</th>
+                                                <th>颁奖单位</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="classAwardList">
+                                            <tr>
+                                                <td>优秀班集体</td>
+                                                <td>2023-09-01</td>
+                                                <td>校级</td>
+                                                <td>集体荣誉</td>
+                                                <td>学校</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>运动会团体冠军</td>
+                                                <td>2023-10-15</td>
+                                                <td>校级</td>
+                                                <td>体育</td>
+                                                <td>学校</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>演讲比赛团体一等奖</td>
+                                                <td>2023-11-01</td>
+                                                <td>市级</td>
+                                                <td>文艺</td>
+                                                <td>教育局</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加获奖记录模态框 -->
+    <div class="modal fade" id="addClassAwardModal" tabindex="-1" role="dialog" aria-labelledby="addClassAwardModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addClassAwardModalLabel">添加获奖记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addClassAwardForm">
+                        <div class="form-group">
+                            <label for="awardName">获奖名称</label>
+                            <input type="text" class="form-control" id="awardName" placeholder="请输入获奖名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="awardDate">获奖时间</label>
+                            <input type="date" class="form-control" id="awardDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="awardLevel">获奖等级</label>
+                            <select class="form-control" id="awardLevel" required>
+                                <option value="">请选择获奖等级</option>
+                                <option value="校级">校级</option>
+                                <option value="市级">市级</option>
+                                <option value="省级">省级</option>
+                                <option value="国家级">国家级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="awardCategory">获奖类别</label>
+                            <input type="text" class="form-control" id="awardCategory" placeholder="请输入获奖类别" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="awardUnit">颁奖单位</label>
+                            <input type="text" class="form-control" id="awardUnit" placeholder="请输入颁奖单位" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addClassAward()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑获奖记录模态框 -->
+    <div class="modal fade" id="editClassAwardModal" tabindex="-1" role="dialog" aria-labelledby="editClassAwardModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editClassAwardModalLabel">编辑获奖记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editClassAwardForm">
+                        <div class="form-group">
+                            <label for="editAwardName">获奖名称</label>
+                            <input type="text" class="form-control" id="editAwardName" placeholder="请输入获奖名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAwardDate">获奖时间</label>
+                            <input type="date" class="form-control" id="editAwardDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAwardLevel">获奖等级</label>
+                            <select class="form-control" id="editAwardLevel" required>
+                                <option value="">请选择获奖等级</option>
+                                <option value="校级">校级</option>
+                                <option value="市级">市级</option>
+                                <option value="省级">省级</option>
+                                <option value="国家级">国家级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAwardCategory">获奖类别</label>
+                            <input type="text" class="form-control" id="editAwardCategory" placeholder="请输入获奖类别" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAwardUnit">颁奖单位</label>
+                            <input type="text" class="form-control" id="editAwardUnit" placeholder="请输入颁奖单位" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateClassAward()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let classAwards = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'class_awards';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadClassAwards();
+        });
+        
+        // 加载获奖记录数据
+        function loadClassAwards() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                classAwards = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                classAwards = [
+                    {id: 1, awardName: '优秀班集体', awardDate: '2023-09-01', awardLevel: '校级', awardCategory: '集体荣誉', awardUnit: '学校'},
+                    {id: 2, awardName: '运动会团体冠军', awardDate: '2023-10-15', awardLevel: '校级', awardCategory: '体育', awardUnit: '学校'},
+                    {id: 3, awardName: '演讲比赛团体一等奖', awardDate: '2023-11-01', awardLevel: '市级', awardCategory: '文艺', awardUnit: '教育局'}
+                ];
+                saveToLocalStorage();
+            }
+            renderClassAwards();
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(classAwards));
+        }
+        
+        // 渲染获奖记录列表
+        function renderClassAwards(filteredData = null) {
+            const data = filteredData || classAwards;
+            const list = document.getElementById('classAwardList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            if (data.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.awardName}</td>
+                    <td>${item.awardDate}</td>
+                    <td>${item.awardLevel}</td>
+                    <td>${item.awardCategory}</td>
+                    <td>${item.awardUnit}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editClassAward(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteClassAward(${item.id})">删除</button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+        
+        // 删除记录
+        function deleteClassAward(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                classAwards = classAwards.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderClassAwards();
+                alert('记录删除成功！');
+            }
+        }
+        
+        // 兼容旧的删除函数
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < classAwards.length) {
+                deleteClassAward(classAwards[index].id);
+            }
+        }
+        
+        // 编辑记录
+        function editClassAward(id) {
+            const item = classAwards.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                document.getElementById('editAwardName').value = item.awardName;
+                document.getElementById('editAwardDate').value = item.awardDate;
+                document.getElementById('editAwardLevel').value = item.awardLevel;
+                document.getElementById('editAwardCategory').value = item.awardCategory;
+                document.getElementById('editAwardUnit').value = item.awardUnit;
+                $('#editClassAwardModal').modal('show');
+            }
+        }
+        
+        // 兼容旧的编辑函数
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < classAwards.length) {
+                editClassAward(classAwards[index].id);
+            }
+        }
+        
+        // 更新获奖记录
+        function updateClassAward() {
+            if (!currentEditId) return;
+            
+            const awardName = document.getElementById('editAwardName').value;
+            const awardDate = document.getElementById('editAwardDate').value;
+            const awardLevel = document.getElementById('editAwardLevel').value;
+            const awardCategory = document.getElementById('editAwardCategory').value;
+            const awardUnit = document.getElementById('editAwardUnit').value;
+            
+            if (awardName && awardDate && awardLevel && awardCategory && awardUnit) {
+                const index = classAwards.findIndex(i => i.id === currentEditId);
+                if (index !== -1) {
+                    classAwards[index] = {
+                        ...classAwards[index],
+                        awardName,
+                        awardDate,
+                        awardLevel,
+                        awardCategory,
+                        awardUnit
+                    };
+                    saveToLocalStorage();
+                    renderClassAwards();
+                    alert('获奖记录更新成功！');
+                    $('#editClassAwardModal').modal('hide');
+                }
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+        
+        // 添加获奖记录
+        function addClassAward() {
+            const awardName = document.getElementById('awardName').value;
+            const awardDate = document.getElementById('awardDate').value;
+            const awardLevel = document.getElementById('awardLevel').value;
+            const awardCategory = document.getElementById('awardCategory').value;
+            const awardUnit = document.getElementById('awardUnit').value;
+            
+            if (awardName && awardDate && awardLevel && awardCategory && awardUnit) {
+                const newItem = {
+                    id: Date.now(),
+                    awardName,
+                    awardDate,
+                    awardLevel,
+                    awardCategory,
+                    awardUnit
+                };
+                
+                classAwards.push(newItem);
+                saveToLocalStorage();
+                renderClassAwards();
+                alert('获奖记录保存成功！');
+                $('#addClassAwardModal').modal('hide');
+                document.getElementById('addClassAwardForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索获奖记录
+        function searchAwards() {
+            const searchTerm = document.getElementById('awardSearch').value.toLowerCase();
+            const filteredData = classAwards.filter(item => 
+                item.awardName.toLowerCase().includes(searchTerm)
+            );
+            renderClassAwards(filteredData);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 主题班会</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>主题班会</h2>
+                        <p>记录主题班会情况，包括班会主题、时间、地点、参与人数等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加班会记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addThemeMeetingModal">
+                            添加班会记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="meetingSearch" placeholder="搜索班会主题">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchMeetings()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 班会记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                班会记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>班会主题</th>
+                                                <th>班会时间</th>
+                                                <th>班会地点</th>
+                                                <th>参与人数</th>
+                                                <th>班会内容</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="themeMeetingList">
+                                            <tr>
+                                                <td>安全教育</td>
+                                                <td>2023-10-15</td>
+                                                <td>教室</td>
+                                                <td>45</td>
+                                                <td>讲解校园安全知识</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>心理健康</td>
+                                                <td>2023-10-10</td>
+                                                <td>多媒体教室</td>
+                                                <td>42</td>
+                                                <td>心理健康教育讲座</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>学习方法</td>
+                                                <td>2023-09-30</td>
+                                                <td>教室</td>
+                                                <td>44</td>
+                                                <td>分享高效学习方法</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加班会记录模态框 -->
+    <div class="modal fade" id="addThemeMeetingModal" tabindex="-1" role="dialog" aria-labelledby="addThemeMeetingModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addThemeMeetingModalLabel">添加班会记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addThemeMeetingForm">
+                        <div class="form-group">
+                            <label for="meetingTheme">班会主题</label>
+                            <input type="text" class="form-control" id="meetingTheme" placeholder="请输入班会主题" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingDate">班会时间</label>
+                            <input type="date" class="form-control" id="meetingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingLocation">班会地点</label>
+                            <input type="text" class="form-control" id="meetingLocation" placeholder="请输入班会地点" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="participantCount">参与人数</label>
+                            <input type="number" class="form-control" id="participantCount" placeholder="请输入参与人数" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingContent">班会内容</label>
+                            <textarea class="form-control" id="meetingContent" rows="3" placeholder="请输入班会内容" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addThemeMeeting()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑班会记录模态框 -->
+    <div class="modal fade" id="editThemeMeetingModal" tabindex="-1" role="dialog" aria-labelledby="editThemeMeetingModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editThemeMeetingModalLabel">编辑班会记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editThemeMeetingForm">
+                        <div class="form-group">
+                            <label for="editMeetingTheme">班会主题</label>
+                            <input type="text" class="form-control" id="editMeetingTheme" placeholder="请输入班会主题" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMeetingDate">班会时间</label>
+                            <input type="date" class="form-control" id="editMeetingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMeetingLocation">班会地点</label>
+                            <input type="text" class="form-control" id="editMeetingLocation" placeholder="请输入班会地点" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editParticipantCount">参与人数</label>
+                            <input type="number" class="form-control" id="editParticipantCount" placeholder="请输入参与人数" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMeetingContent">班会内容</label>
+                            <textarea class="form-control" id="editMeetingContent" rows="3" placeholder="请输入班会内容" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateThemeMeeting()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let themeMeetings = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'theme_meetings';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemeMeetings();
+        });
+        
+        // 加载班会记录数据
+        function loadThemeMeetings() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                themeMeetings = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                themeMeetings = [
+                    {id: 1, meetingTheme: '安全教育', meetingDate: '2023-10-15', meetingLocation: '教室', participantCount: '45', meetingContent: '讲解校园安全知识'},
+                    {id: 2, meetingTheme: '心理健康', meetingDate: '2023-10-10', meetingLocation: '多媒体教室', participantCount: '42', meetingContent: '心理健康教育讲座'},
+                    {id: 3, meetingTheme: '学习方法', meetingDate: '2023-09-30', meetingLocation: '教室', participantCount: '44', meetingContent: '分享高效学习方法'}
+                ];
+                saveToLocalStorage();
+            }
+            renderThemeMeetings();
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(themeMeetings));
+        }
+        
+        // 渲染班会记录列表
+        function renderThemeMeetings(filteredData = null) {
+            const data = filteredData || themeMeetings;
+            const list = document.getElementById('themeMeetingList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            if (data.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.meetingTheme}</td>
+                    <td>${item.meetingDate}</td>
+                    <td>${item.meetingLocation}</td>
+                    <td>${item.participantCount}</td>
+                    <td>${item.meetingContent}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editThemeMeeting(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteThemeMeeting(${item.id})">删除</button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // 删除记录
+        function deleteThemeMeeting(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                themeMeetings = themeMeetings.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderThemeMeetings();
+                alert('记录删除成功！');
+            }
+        }
+        
+        // 删除记录（兼容旧代码）
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < themeMeetings.length) {
+                deleteThemeMeeting(themeMeetings[index].id);
+            }
+        }
+
+        // 编辑记录
+        function editThemeMeeting(id) {
+            const item = themeMeetings.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                document.getElementById('editMeetingTheme').value = item.meetingTheme;
+                document.getElementById('editMeetingDate').value = item.meetingDate;
+                document.getElementById('editMeetingLocation').value = item.meetingLocation;
+                document.getElementById('editParticipantCount').value = item.participantCount;
+                document.getElementById('editMeetingContent').value = item.meetingContent;
+                $('#editThemeMeetingModal').modal('show');
+            }
+        }
+        
+        // 编辑记录（兼容旧代码）
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < themeMeetings.length) {
+                editThemeMeeting(themeMeetings[index].id);
+            }
+        }
+
+        // 更新班会记录
+        function updateThemeMeeting() {
+            if (!currentEditId) return;
+            
+            const meetingTheme = document.getElementById('editMeetingTheme').value;
+            const meetingDate = document.getElementById('editMeetingDate').value;
+            const meetingLocation = document.getElementById('editMeetingLocation').value;
+            const participantCount = document.getElementById('editParticipantCount').value;
+            const meetingContent = document.getElementById('editMeetingContent').value;
+            
+            if (meetingTheme && meetingDate && meetingLocation && participantCount && meetingContent) {
+                const index = themeMeetings.findIndex(i => i.id === currentEditId);
+                if (index !== -1) {
+                    themeMeetings[index] = {
+                        ...themeMeetings[index],
+                        meetingTheme,
+                        meetingDate,
+                        meetingLocation,
+                        participantCount,
+                        meetingContent
+                    };
+                    saveToLocalStorage();
+                    renderThemeMeetings();
+                    alert('班会记录更新成功！');
+                    $('#editThemeMeetingModal').modal('hide');
+                }
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 添加班会记录
+        function addThemeMeeting() {
+            const meetingTheme = document.getElementById('meetingTheme').value;
+            const meetingDate = document.getElementById('meetingDate').value;
+            const meetingLocation = document.getElementById('meetingLocation').value;
+            const participantCount = document.getElementById('participantCount').value;
+            const meetingContent = document.getElementById('meetingContent').value;
+            
+            if (meetingTheme && meetingDate && meetingLocation && participantCount && meetingContent) {
+                const newItem = {
+                    id: Date.now(),
+                    meetingTheme,
+                    meetingDate,
+                    meetingLocation,
+                    participantCount,
+                    meetingContent
+                };
+                
+                themeMeetings.push(newItem);
+                saveToLocalStorage();
+                renderThemeMeetings();
+                alert('班会记录保存成功！');
+                $('#addThemeMeetingModal').modal('hide');
+                document.getElementById('addThemeMeetingForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索班会记录
+        function searchMeetings() {
+            const searchTerm = document.getElementById('meetingSearch').value.toLowerCase();
+            const filteredData = themeMeetings.filter(item => 
+                item.meetingTheme.toLowerCase().includes(searchTerm)
+            );
+            renderThemeMeetings(filteredData);
+        }
+    </script>
+</body>
+</html>

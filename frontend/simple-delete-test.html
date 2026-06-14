@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单删除功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <h1>简单删除功能测试</h1>
+    <p>点击下方按钮测试删除功能：</p>
+    <button onclick="deleteItem()">删除测试项</button>
+
+    <script>
+        function deleteItem() {
+            console.log('删除按钮被点击');
+            if (confirm('确定要删除这条记录吗？')) {
+                console.log('用户确认删除');
+                alert('记录删除成功！');
+                console.log('删除成功后刷新页面');
+                // 刷新页面
+                location.reload();
+            } else {
+                console.log('用户取消删除');
+            }
+        }
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            console.log('页面加载完成，JavaScript已准备就绪');
+        };
+    </script>
+</body>
+</html>

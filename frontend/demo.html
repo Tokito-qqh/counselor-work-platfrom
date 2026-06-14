@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>删除和添加功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 0 5px;
+        }
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .add-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+        }
+        input {
+            padding: 5px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>删除和添加功能测试</h1>
+    
+    <!-- 添加表单 -->
+    <div>
+        <h3>添加记录</h3>
+        <div class="form-group">
+            <label for="name">姓名：</label>
+            <input type="text" id="name" placeholder="请输入姓名">
+        </div>
+        <div class="form-group">
+            <label for="age">年龄：</label>
+            <input type="number" id="age" placeholder="请输入年龄">
+        </div>
+        <button class="add-btn" onclick="addRecord()">添加</button>
+    </div>
+    
+    <!-- 记录表格 -->
+    <table id="recordTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>年龄</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>张三</td>
+                <td>20</td>
+                <td>
+                    <button class="delete-btn" onclick="deleteRecord(1)">删除</button>
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>李四</td>
+                <td>22</td>
+                <td>
+                    <button class="delete-btn" onclick="deleteRecord(2)">删除</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        let nextId = 3;
+
+        // 添加记录
+        function addRecord() {
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            
+            if (name && age) {
+                const table = document.getElementById('recordTable').getElementsByTagName('tbody')[0];
+                const newRow = table.insertRow();
+                
+                const idCell = newRow.insertCell(0);
+                const nameCell = newRow.insertCell(1);
+                const ageCell = newRow.insertCell(2);
+                const actionCell = newRow.insertCell(3);
+                
+                idCell.innerHTML = nextId;
+                nameCell.innerHTML = name;
+                ageCell.innerHTML = age;
+                actionCell.innerHTML = `<button class="delete-btn" onclick="deleteRecord(${nextId})">删除</button>`;
+                
+                nextId++;
+                
+                // 清空表单
+                document.getElementById('name').value = '';
+                document.getElementById('age').value = '';
+                
+                alert('记录添加成功！');
+            } else {
+                alert('请填写所有字段');
+            }
+        }
+
+        // 删除记录
+        function deleteRecord(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                const table = document.getElementById('recordTable').getElementsByTagName('tbody')[0];
+                const rows = table.getElementsByTagName('tr');
+                
+                for (let i = 0; i < rows.length; i++) {
+                    if (rows[i].cells[0].innerHTML == id) {
+                        table.deleteRow(i);
+                        break;
+                    }
+                }
+                
+                alert('记录删除成功！');
+            }
+        }
+    </script>
+</body>
+</html>

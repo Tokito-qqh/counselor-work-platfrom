@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>JavaScript测试页面</h1>
+    <button id="testBtn">点击测试</button>
+    <div id="result"></div>
+
+    <script>
+        // 确保DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('测试页面加载完成');
+            
+            // 测试按钮点击事件
+            const testBtn = document.getElementById('testBtn');
+            if (testBtn) {
+                console.log('找到测试按钮');
+                testBtn.addEventListener('click', function() {
+                    console.log('测试按钮被点击');
+                    document.getElementById('result').innerHTML = 'JavaScript执行正常！';
+                    alert('测试成功！');
+                });
+            } else {
+                console.error('未找到测试按钮');
+            }
+        });
+    </script>
+</body>
+</html>

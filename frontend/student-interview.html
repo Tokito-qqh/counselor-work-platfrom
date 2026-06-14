@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辅导员精细化工作平台 - 学生访谈记录</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+        .table-responsive {
+            margin-top: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-3 sidebar">
+                <h3 class="text-center mb-4">工作平台</h3>
+                <a href="dashboard.html">仪表盘</a>
+                <a href="plan-summary.html">年度计划与总结</a>
+                <a href="student-interview.html">学生访谈记录</a>
+                <a href="parent-interview.html">家长访谈</a>
+                <a href="teacher-contact.html">任课教师联系</a>
+                <a href="theme-meeting.html">主题班会</a>
+                <a href="class-record.html">听课记录</a>
+                <a href="career-guidance.html">职业生涯规划指导</a>
+                <a href="class-award.html">集体获奖情况</a>
+                <a href="student-meeting.html">学生会议</a>
+                <a href="duty-record.html">值班记录</a>
+                <a href="evening-roll-call.html">晚点记录</a>
+                <a href="reward-record.html">奖励情况</a>
+                <a href="training-record.html">培训学习</a>
+                <a href="research-record.html">科研情况</a>
+                <a href="teaching-record.html">教学情况</a>
+                <a href="paper-record.html">论文成果</a>
+                <a href="work-manual.html">工作手册</a>
+                <a href="login.html" style="margin-top: 20px; color: #dc3545;">退出登录</a>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="col-md-9 main-content">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>学生访谈记录</h2>
+                        <p>记录与学生的访谈情况，包括访谈时间、地点、内容等信息。</p>
+                    </div>
+                </div>
+                
+                <!-- 添加访谈记录按钮 -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addInterviewModal">
+                            添加访谈记录
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 搜索功能 -->
+                <div class="row search-container">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="studentSearch" placeholder="搜索学生姓名">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="searchStudents()">搜索</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 访谈记录表格 -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                访谈记录列表
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>学生姓名</th>
+                                                <th>访谈时间</th>
+                                                <th>访谈地点</th>
+                                                <th>访谈内容</th>
+                                                <th>处理意见</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="interviewList">
+                                            <tr>
+                                                <td>张三</td>
+                                                <td>2023-10-15</td>
+                                                <td>办公室</td>
+                                                <td>学习情况交流</td>
+                                                <td>建议制定学习计划</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>李四</td>
+                                                <td>2023-10-10</td>
+                                                <td>教室</td>
+                                                <td>生活情况了解</td>
+                                                <td>提供生活上的帮助</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>王五</td>
+                                                <td>2023-09-30</td>
+                                                <td>操场</td>
+                                                <td>心理状态沟通</td>
+                                                <td>建议心理咨询</td>
+                                                <td>
+                                                    <button class="btn btn-info btn-sm" onclick="editRow(this)">编辑</button>
+                                                    <button class="btn btn-danger btn-sm" onclick="deleteRow(this)">删除</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加访谈记录模态框 -->
+    <div class="modal fade" id="addInterviewModal" tabindex="-1" role="dialog" aria-labelledby="addInterviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addInterviewModalLabel">添加访谈记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addInterviewForm">
+                        <div class="form-group">
+                            <label for="studentName">学生姓名</label>
+                            <input type="text" class="form-control" id="studentName" placeholder="请输入学生姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interviewDate">访谈时间</label>
+                            <input type="date" class="form-control" id="interviewDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interviewLocation">访谈地点</label>
+                            <input type="text" class="form-control" id="interviewLocation" placeholder="请输入访谈地点" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interviewContent">访谈内容</label>
+                            <textarea class="form-control" id="interviewContent" rows="3" placeholder="请输入访谈内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="handlingSuggestion">处理意见</label>
+                            <textarea class="form-control" id="handlingSuggestion" rows="3" placeholder="请输入处理意见" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addInterview()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑访谈记录模态框 -->
+    <div class="modal fade" id="editInterviewModal" tabindex="-1" role="dialog" aria-labelledby="editInterviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editInterviewModalLabel">编辑访谈记录</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editInterviewForm">
+                        <div class="form-group">
+                            <label for="editStudentName">学生姓名</label>
+                            <input type="text" class="form-control" id="editStudentName" placeholder="请输入学生姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editInterviewDate">访谈时间</label>
+                            <input type="date" class="form-control" id="editInterviewDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editInterviewLocation">访谈地点</label>
+                            <input type="text" class="form-control" id="editInterviewLocation" placeholder="请输入访谈地点" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editInterviewContent">访谈内容</label>
+                            <textarea class="form-control" id="editInterviewContent" rows="3" placeholder="请输入访谈内容" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="editHandlingSuggestion">处理意见</label>
+                            <textarea class="form-control" id="editHandlingSuggestion" rows="3" placeholder="请输入处理意见" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateInterview()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let interviews = [];
+        let currentEditId = null;
+        
+        // 本地存储键名
+        const STORAGE_KEY = 'student_interviews';
+        
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadInterviews();
+        });
+        
+        // 加载访谈记录数据
+        function loadInterviews() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                interviews = JSON.parse(storedData);
+            } else {
+                // 使用默认模拟数据
+                interviews = [
+                    {id: 1, studentName: '张三', interviewDate: '2023-10-15', interviewLocation: '办公室', interviewContent: '学习情况交流', handlingSuggestion: '建议制定学习计划'},
+                    {id: 2, studentName: '李四', interviewDate: '2023-10-10', interviewLocation: '教室', interviewContent: '生活情况了解', handlingSuggestion: '提供生活上的帮助'},
+                    {id: 3, studentName: '王五', interviewDate: '2023-09-30', interviewLocation: '操场', interviewContent: '心理状态沟通', handlingSuggestion: '建议心理咨询'}
+                ];
+                saveToLocalStorage();
+            }
+            renderInterviews();
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(interviews));
+        }
+        
+        // 渲染访谈记录列表
+        function renderInterviews(filteredData = null) {
+            const data = filteredData || interviews;
+            const list = document.getElementById('interviewList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            if (data.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.studentName}</td>
+                    <td>${item.interviewDate}</td>
+                    <td>${item.interviewLocation}</td>
+                    <td>${item.interviewContent}</td>
+                    <td>${item.handlingSuggestion}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="editInterview(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteInterview(${item.id})">删除</button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // 删除记录
+        function deleteInterview(id) {
+            if (confirm('确定要删除这条记录吗？')) {
+                interviews = interviews.filter(item => item.id !== id);
+                saveToLocalStorage();
+                renderInterviews();
+                alert('记录删除成功！');
+            }
+        }
+        
+        // 删除记录（兼容旧代码）
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < interviews.length) {
+                deleteInterview(interviews[index].id);
+            }
+        }
+
+        // 编辑记录
+        function editInterview(id) {
+            const item = interviews.find(i => i.id === id);
+            if (item) {
+                currentEditId = id;
+                document.getElementById('editStudentName').value = item.studentName;
+                document.getElementById('editInterviewDate').value = item.interviewDate;
+                document.getElementById('editInterviewLocation').value = item.interviewLocation;
+                document.getElementById('editInterviewContent').value = item.interviewContent;
+                document.getElementById('editHandlingSuggestion').value = item.handlingSuggestion;
+                $('#editInterviewModal').modal('show');
+            }
+        }
+        
+        // 编辑记录（兼容旧代码）
+        function editRow(button) {
+            const row = button.closest('tr');
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            if (index >= 0 && index < interviews.length) {
+                editInterview(interviews[index].id);
+            }
+        }
+
+        // 更新访谈记录
+        function updateInterview() {
+            if (!currentEditId) return;
+            
+            const studentName = document.getElementById('editStudentName').value;
+            const interviewDate = document.getElementById('editInterviewDate').value;
+            const interviewLocation = document.getElementById('editInterviewLocation').value;
+            const interviewContent = document.getElementById('editInterviewContent').value;
+            const handlingSuggestion = document.getElementById('editHandlingSuggestion').value;
+            
+            if (studentName && interviewDate && interviewLocation && interviewContent && handlingSuggestion) {
+                const index = interviews.findIndex(i => i.id === currentEditId);
+                if (index !== -1) {
+                    interviews[index] = {
+                        ...interviews[index],
+                        studentName,
+                        interviewDate,
+                        interviewLocation,
+                        interviewContent,
+                        handlingSuggestion
+                    };
+                    saveToLocalStorage();
+                    renderInterviews();
+                    alert('访谈记录更新成功！');
+                    $('#editInterviewModal').modal('hide');
+                }
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 添加访谈记录
+        function addInterview() {
+            const studentName = document.getElementById('studentName').value;
+            const interviewDate = document.getElementById('interviewDate').value;
+            const interviewLocation = document.getElementById('interviewLocation').value;
+            const interviewContent = document.getElementById('interviewContent').value;
+            const handlingSuggestion = document.getElementById('handlingSuggestion').value;
+            
+            if (studentName && interviewDate && interviewLocation && interviewContent && handlingSuggestion) {
+                const newItem = {
+                    id: Date.now(),
+                    studentName,
+                    interviewDate,
+                    interviewLocation,
+                    interviewContent,
+                    handlingSuggestion
+                };
+                
+                interviews.push(newItem);
+                saveToLocalStorage();
+                renderInterviews();
+                alert('访谈记录保存成功！');
+                $('#addInterviewModal').modal('hide');
+                document.getElementById('addInterviewForm').reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        }
+
+        // 搜索学生
+        function searchStudents() {
+            const searchTerm = document.getElementById('studentSearch').value.toLowerCase();
+            const filteredData = interviews.filter(item => 
+                item.studentName.toLowerCase().includes(searchTerm)
+            );
+            renderInterviews(filteredData);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系部领导 - 数据汇总查看</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-bottom: none;
+            margin-right: 5px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .tab.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+            border: 1px solid #bdc3c7;
+            border-top: none;
+            background-color: white;
+            border-radius: 0 8px 8px 8px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .summary-card .number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .summary-card .unit {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .counselor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .counselor-card {
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .counselor-card:hover {
+            border-color: #3498db;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+
+        .counselor-card.expanded {
+            border-color: #3498db;
+            background-color: #f8f9fa;
+        }
+
+        .counselor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .counselor-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .counselor-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .stat-item .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .stat-item .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .detail-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+            display: none;
+        }
+
+        .counselor-card.expanded .detail-section {
+            display: block;
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .detail-table th, .detail-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .detail-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .detail-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .btn-toggle, .btn-edit, .btn-delete, .btn-add, .btn-save, .btn-cancel {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-toggle {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-toggle:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .btn-edit:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-add {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-add:hover {
+            background-color: #2ecc71;
+        }
+
+        .btn-save {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-cancel {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #7f8c8d;
+        }
+
+        .expand-icon {
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .counselor-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+            color: #7f8c8d;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #95a5a6;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-item label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .filter-item select, .filter-item input {
+            padding: 8px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            min-width: 150px;
+        }
+
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .message.error {
+            background-color: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .message.success {
+            background-color: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        /* 模态框样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        /* 确认对话框 */
+        .confirm-dialog {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirm-dialog.active {
+            display: flex;
+        }
+
+        .confirm-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .confirm-content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-confirm {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-confirm:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-cancel-large {
+            background-color: #95a5a6;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-cancel-large:hover {
+            background-color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="logout-btn" onclick="logout()">退出登录</button>
+        <h1>系部领导 - 工作数据汇总查看</h1>
+
+        <!-- 选项卡 -->
+        <div class="tabs">
+            <div class="tab active" data-tab="summary">数据汇总</div>
+            <div class="tab" data-tab="counselors">辅导员工作记录</div>
+            <div class="tab" data-tab="students">学生访谈记录</div>
+            <div class="tab" data-tab="parents">家校联系记录</div>
+            <div class="tab" data-tab="teachers">任课教师联系记录</div>
+        </div>
+
+        <!-- 数据汇总选项卡 -->
+        <div class="tab-content active" id="summary">
+            <div id="summaryContent">
+                <div class="loading">正在加载汇总数据...</div>
+            </div>
+        </div>
+
+        <!-- 辅导员工作记录选项卡 -->
+        <div class="tab-content" id="counselors">
+            <h2>各辅导员工作汇总</h2>
+            <div id="counselorsContent">
+                <div class="loading">正在加载辅导员数据...</div>
+            </div>
+        </div>
+
+        <!-- 学生访谈记录选项卡 -->
+        <div class="tab-content" id="students">
+            <h2>学生访谈记录</h2>
+            <button class="btn-add" onclick="openAddModal('student')">添加学生访谈记录</button>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>辅导员:</label>
+                    <select id="filterStudentCounselor">
+                        <option value="">全部</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>日期范围:</label>
+                    <input type="date" id="filterStudentStartDate">
+                    <span>至</span>
+                    <input type="date" id="filterStudentEndDate">
+                </div>
+                <button class="btn-toggle" onclick="filterStudentInterviews()">筛选</button>
+                <button class="btn-toggle" onclick="resetStudentFilters()">重置</button>
+            </div>
+            <div class="table-container">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>辅导员</th>
+                            <th>学生姓名</th>
+                            <th>访谈日期</th>
+                            <th>访谈内容</th>
+                            <th>反馈建议</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentInterviewsTableBody">
+                        <tr><td colspan="6" class="loading">正在加载...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 家校联系记录选项卡 -->
+        <div class="tab-content" id="parents">
+            <h2>家校联系记录</h2>
+            <button class="btn-add" onclick="openAddModal('parent')">添加家校联系记录</button>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>辅导员:</label>
+                    <select id="filterParentCounselor">
+                        <option value="">全部</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>日期范围:</label>
+                    <input type="date" id="filterParentStartDate">
+                    <span>至</span>
+                    <input type="date" id="filterParentEndDate">
+                </div>
+                <button class="btn-toggle" onclick="filterParentInterviews()">筛选</button>
+                <button class="btn-toggle" onclick="resetParentFilters()">重置</button>
+            </div>
+            <div class="table-container">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>辅导员</th>
+                            <th>学生姓名</th>
+                            <th>家长姓名</th>
+                            <th>联系日期</th>
+                            <th>联系内容</th>
+                            <th>反馈建议</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="parentInterviewsTableBody">
+                        <tr><td colspan="7" class="loading">正在加载...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 任课教师联系记录选项卡 -->
+        <div class="tab-content" id="teachers">
+            <h2>任课教师联系记录</h2>
+            <button class="btn-add" onclick="openAddModal('teacher')">添加任课教师联系记录</button>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>辅导员:</label>
+                    <select id="filterTeacherCounselor">
+                        <option value="">全部</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>日期范围:</label>
+                    <input type="date" id="filterTeacherStartDate">
+                    <span>至</span>
+                    <input type="date" id="filterTeacherEndDate">
+                </div>
+                <button class="btn-toggle" onclick="filterTeacherContacts()">筛选</button>
+                <button class="btn-toggle" onclick="resetTeacherFilters()">重置</button>
+            </div>
+            <div class="table-container">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>辅导员</th>
+                            <th>教师姓名</th>
+                            <th>课程名称</th>
+                            <th>联系日期</th>
+                            <th>联系内容</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherContactsTableBody">
+                        <tr><td colspan="6" class="loading">正在加载...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑模态框 -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <h3 id="modalTitle">添加记录</h3>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="editType">
+                
+                <!-- 通用字段：辅导员 -->
+                <div class="form-group">
+                    <label for="editCounselor">辅导员:</label>
+                    <input type="text" id="editCounselor" placeholder="请输入辅导员姓名" required>
+                </div>
+
+                <!-- 学生访谈字段 -->
+                <div id="studentFields">
+                    <div class="form-group">
+                        <label for="editStudentName">学生姓名:</label>
+                        <input type="text" id="editStudentName" required>
+                    </div>
+                </div>
+
+                <!-- 家校联系字段 -->
+                <div id="parentFields">
+                    <div class="form-group">
+                        <label for="editParentStudentName">学生姓名:</label>
+                        <input type="text" id="editParentStudentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editParentName">家长姓名:</label>
+                        <input type="text" id="editParentName" required>
+                    </div>
+                </div>
+
+                <!-- 教师联系字段 -->
+                <div id="teacherFields">
+                    <div class="form-group">
+                        <label for="editTeacherName">教师姓名:</label>
+                        <input type="text" id="editTeacherName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCourseName">课程名称:</label>
+                        <input type="text" id="editCourseName" required>
+                    </div>
+                </div>
+
+                <!-- 通用字段：日期和内容 -->
+                <div class="form-group">
+                    <label for="editDate">日期:</label>
+                    <input type="date" id="editDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editContent">内容:</label>
+                    <textarea id="editContent" required></textarea>
+                </div>
+                <div class="form-group" id="feedbackField">
+                    <label for="editFeedback">反馈建议:</label>
+                    <textarea id="editFeedback"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn-save">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 删除确认对话框 -->
+    <div class="confirm-dialog" id="deleteConfirm">
+        <div class="confirm-content">
+            <p>确定要删除这条记录吗？</p>
+            <div class="confirm-actions">
+                <button class="btn-cancel-large" onclick="cancelDelete()">取消</button>
+                <button class="btn-confirm" onclick="confirmDelete()">确定删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API基础URL
+        const API_BASE = 'http://127.0.0.1:5002';
+
+        // 存储数据
+        let allCounselors = [];
+        let studentInterviews = [];
+        let parentInterviews = [];
+        let teacherContacts = [];
+
+        // 删除操作的临时数据
+        let deleteData = { type: '', id: null };
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('页面加载完成，开始初始化...');
+            initTabs();
+            await loadAllData();
+        });
+
+        // 初始化选项卡
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // 加载所有数据
+        async function loadAllData() {
+            console.log('开始加载所有数据...');
+            try {
+                console.log('正在请求: /api/dl/counselors');
+                const counselors = await apiGet('/api/dl/counselors');
+                console.log('辅导员数据:', counselors);
+                
+                console.log('正在请求: /api/dl/student-interviews');
+                const students = await apiGet('/api/dl/student-interviews');
+                console.log('学生访谈数据:', students);
+                
+                console.log('正在请求: /api/dl/parent-interviews');
+                const parents = await apiGet('/api/dl/parent-interviews');
+                console.log('家校联系数据:', parents);
+                
+                console.log('正在请求: /api/dl/teacher-contacts');
+                const teachers = await apiGet('/api/dl/teacher-contacts');
+                console.log('教师联系数据:', teachers);
+
+                allCounselors = counselors;
+                studentInterviews = students;
+                parentInterviews = parents;
+                teacherContacts = teachers;
+
+                console.log('开始渲染页面...');
+                renderSummary();
+                renderCounselors();
+                renderStudentInterviews();
+                renderParentInterviews();
+                renderTeacherContacts();
+                populateCounselorFilters();
+                console.log('数据加载和渲染完成');
+            } catch (error) {
+                console.error('加载数据失败:', error);
+                showMessage('数据加载失败，请刷新页面重试', 'error');
+            }
+        }
+
+        // 渲染数据汇总
+        function renderSummary() {
+            // 过滤掉三项全为0的辅导员
+            const activeCounselors = allCounselors.filter(c => {
+                const s = studentInterviews.filter(si => si.counselor_id === c.id);
+                const p = parentInterviews.filter(pi => pi.counselor_id === c.id);
+                const t = teacherContacts.filter(ti => ti.counselor_id === c.id);
+                return s.length > 0 || p.length > 0 || t.length > 0;
+            });
+            const totalCounselors = activeCounselors.length;
+            const totalStudentInterviews = studentInterviews.length;
+            const totalParentInterviews = parentInterviews.length;
+            const totalTeacherContacts = teacherContacts.length;
+
+            const html = `
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>辅导员总数</h3>
+                        <div class="number">${totalCounselors}</div>
+                        <div class="unit">人</div>
+                    </div>
+                    <div class="summary-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <h3>学生访谈记录</h3>
+                        <div class="number">${totalStudentInterviews}</div>
+                        <div class="unit">条</div>
+                    </div>
+                    <div class="summary-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h3>家校联系记录</h3>
+                        <div class="number">${totalParentInterviews}</div>
+                        <div class="unit">条</div>
+                    </div>
+                    <div class="summary-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <h3>任课教师联系</h3>
+                        <div class="number">${totalTeacherContacts}</div>
+                        <div class="unit">条</div>
+                    </div>
+                </div>
+                
+                <h2 style="margin-top: 30px; margin-bottom: 20px;">按辅导员汇总</h2>
+                <div class="counselor-grid">
+                    ${activeCounselors.map(counselor => {
+                        const counselorStudentInterviews = studentInterviews.filter(s => s.counselor_id === counselor.id);
+                        const counselorParentInterviews = parentInterviews.filter(p => p.counselor_id === counselor.id);
+                        const counselorTeacherContacts = teacherContacts.filter(t => t.counselor_id === counselor.id);
+                        
+                        return `
+                            <div class="counselor-card" onclick="toggleCounselorCard(this)">
+                                <div class="counselor-header">
+                                    <div class="counselor-name">${counselor.name}</div>
+                                    <div class="expand-icon">▼</div>
+                                </div>
+                                <div class="counselor-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">${counselorStudentInterviews.length}</div>
+                                        <div class="stat-label">学生访谈</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">${counselorParentInterviews.length}</div>
+                                        <div class="stat-label">家校联系</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">${counselorTeacherContacts.length}</div>
+                                        <div class="stat-label">教师联系</div>
+                                    </div>
+                                </div>
+                                <div class="detail-section">
+                                    <h4 style="margin: 15px 0 10px;">学生访谈 (${counselorStudentInterviews.length}条)</h4>
+                                    ${counselorStudentInterviews.length > 0 ? `
+                                        <table class="detail-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>学生</th>
+                                                    <th>日期</th>
+                                                    <th>内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${counselorStudentInterviews.slice(0, 3).map(s => `
+                                                    <tr>
+                                                        <td>${s.student_name || '未知'}</td>
+                                                        <td>${s.interviewDate || s.date || ''}</td>
+                                                        <td>${(s.content || '').substring(0, 50)}...</td>
+                                                    </tr>
+                                                `).join('')}
+                                                ${counselorStudentInterviews.length > 3 ? `
+                                                    <tr><td colspan="3" style="text-align: center; color: #3498db;">还有 ${counselorStudentInterviews.length - 3} 条记录...</td></tr>
+                                                ` : ''}
+                                            </tbody>
+                                        </table>
+                                    ` : '<p style="color: #95a5a6; text-align: center;">暂无记录</p>'}
+                                    
+                                    <h4 style="margin: 15px 0 10px;">家校联系 (${counselorParentInterviews.length}条)</h4>
+                                    ${counselorParentInterviews.length > 0 ? `
+                                        <table class="detail-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>学生</th>
+                                                    <th>家长</th>
+                                                    <th>日期</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${counselorParentInterviews.slice(0, 3).map(p => `
+                                                    <tr>
+                                                        <td>${p.student_name || '未知'}</td>
+                                                        <td>${p.parent_name || '未知'}</td>
+                                                        <td>${p.interviewDate || p.date || ''}</td>
+                                                    </tr>
+                                                `).join('')}
+                                                ${counselorParentInterviews.length > 3 ? `
+                                                    <tr><td colspan="3" style="text-align: center; color: #3498db;">还有 ${counselorParentInterviews.length - 3} 条记录...</td></tr>
+                                                ` : ''}
+                                            </tbody>
+                                        </table>
+                                    ` : '<p style="color: #95a5a6; text-align: center;">暂无记录</p>'}
+                                    
+                                    <h4 style="margin: 15px 0 10px;">任课教师联系 (${counselorTeacherContacts.length}条)</h4>
+                                    ${counselorTeacherContacts.length > 0 ? `
+                                        <table class="detail-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>教师</th>
+                                                    <th>课程</th>
+                                                    <th>日期</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${counselorTeacherContacts.slice(0, 3).map(t => `
+                                                    <tr>
+                                                        <td>${t.teacher_name || '未知'}</td>
+                                                        <td>${t.course_name || '未知'}</td>
+                                                        <td>${t.contactDate || t.date || ''}</td>
+                                                    </tr>
+                                                `).join('')}
+                                                ${counselorTeacherContacts.length > 3 ? `
+                                                    <tr><td colspan="3" style="text-align: center; color: #3498db;">还有 ${counselorTeacherContacts.length - 3} 条记录...</td></tr>
+                                                ` : ''}
+                                            </tbody>
+                                        </table>
+                                    ` : '<p style="color: #95a5a6; text-align: center;">暂无记录</p>'}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            document.getElementById('summaryContent').innerHTML = html;
+        }
+
+        // 渲染辅导员列表
+        function renderCounselors() {
+            // 过滤掉三项全为0的辅导员
+            const activeCounselors = allCounselors.filter(c => {
+                const s = studentInterviews.filter(si => si.counselor_id === c.id);
+                const p = parentInterviews.filter(pi => pi.counselor_id === c.id);
+                const t = teacherContacts.filter(ti => ti.counselor_id === c.id);
+                return s.length > 0 || p.length > 0 || t.length > 0;
+            });
+            const html = `
+                <div class="counselor-grid">
+                    ${activeCounselors.map(counselor => {
+                        const counselorStudentInterviews = studentInterviews.filter(s => s.counselor_id === counselor.id);
+                        const counselorParentInterviews = parentInterviews.filter(p => p.counselor_id === counselor.id);
+                        const counselorTeacherContacts = teacherContacts.filter(t => t.counselor_id === counselor.id);
+                        
+                        return `
+                            <div class="counselor-card" onclick="toggleCounselorCard(this)">
+                                <div class="counselor-header">
+                                    <div class="counselor-name">${counselor.name}</div>
+                                    <div class="expand-icon">▼</div>
+                                </div>
+                                <div class="counselor-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">${counselorStudentInterviews.length}</div>
+                                        <div class="stat-label">学生访谈</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">${counselorParentInterviews.length}</div>
+                                        <div class="stat-label">家校联系</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">${counselorTeacherContacts.length}</div>
+                                        <div class="stat-label">教师联系</div>
+                                    </div>
+                                </div>
+                                <div class="detail-section">
+                                    <h4 style="margin: 15px 0 10px;">学生访谈 (${counselorStudentInterviews.length}条)</h4>
+                                    ${counselorStudentInterviews.length > 0 ? `
+                                        <table class="detail-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>学生</th>
+                                                    <th>日期</th>
+                                                    <th>内容</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${counselorStudentInterviews.map(s => `
+                                                    <tr>
+                                                        <td>${s.student_name || '未知'}</td>
+                                                        <td>${s.interviewDate || s.date || ''}</td>
+                                                        <td>${(s.content || '').substring(0, 100)}</td>
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    ` : '<p style="color: #95a5a6; text-align: center;">暂无记录</p>'}
+                                    
+                                    <h4 style="margin: 15px 0 10px;">家校联系 (${counselorParentInterviews.length}条)</h4>
+                                    ${counselorParentInterviews.length > 0 ? `
+                                        <table class="detail-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>学生</th>
+                                                    <th>家长</th>
+                                                    <th>日期</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${counselorParentInterviews.map(p => `
+                                                    <tr>
+                                                        <td>${p.student_name || '未知'}</td>
+                                                        <td>${p.parent_name || '未知'}</td>
+                                                        <td>${p.interviewDate || p.date || ''}</td>
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    ` : '<p style="color: #95a5a6; text-align: center;">暂无记录</p>'}
+                                    
+                                    <h4 style="margin: 15px 0 10px;">任课教师联系 (${counselorTeacherContacts.length}条)</h4>
+                                    ${counselorTeacherContacts.length > 0 ? `
+                                        <table class="detail-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>教师</th>
+                                                    <th>课程</th>
+                                                    <th>日期</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${counselorTeacherContacts.map(t => `
+                                                    <tr>
+                                                        <td>${t.teacher_name || '未知'}</td>
+                                                        <td>${t.course_name || '未知'}</td>
+                                                        <td>${t.contactDate || t.date || ''}</td>
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    ` : '<p style="color: #95a5a6; text-align: center;">暂无记录</p>'}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            document.getElementById('counselorsContent').innerHTML = html;
+        }
+
+        // 渲染学生访谈记录
+        function renderStudentInterviews(data = studentInterviews) {
+            const html = data.length > 0 ? data.map(s => `
+                <tr>
+                    <td>${s.counselor_name || '未知辅导员'}</td>
+                    <td>${s.student_name || '未知'}</td>
+                    <td>${s.interviewDate || s.date || ''}</td>
+                    <td>${(s.content || '').substring(0, 50)}${s.content && s.content.length > 50 ? '...' : ''}</td>
+                    <td>${(s.feedback || '').substring(0, 30)}${s.feedback && s.feedback.length > 30 ? '...' : ''}</td>
+                    <td>
+                        <button class="btn-edit" onclick="openEditModal('student', ${s.id})">编辑</button>
+                        <button class="btn-delete" onclick="openDeleteConfirm('student', ${s.id})">删除</button>
+                    </td>
+                </tr>
+            `).join('') : '<tr><td colspan="6" class="no-data">暂无记录</td></tr>';
+
+            document.getElementById('studentInterviewsTableBody').innerHTML = html;
+        }
+
+        // 渲染家校联系记录
+        function renderParentInterviews(data = parentInterviews) {
+            const html = data.length > 0 ? data.map(p => `
+                <tr>
+                    <td>${p.counselor_name || '未知辅导员'}</td>
+                    <td>${p.student_name || '未知'}</td>
+                    <td>${p.parent_name || '未知'}</td>
+                    <td>${p.interviewDate || p.date || ''}</td>
+                    <td>${(p.content || '').substring(0, 50)}${p.content && p.content.length > 50 ? '...' : ''}</td>
+                    <td>${(p.feedback || '').substring(0, 30)}${p.feedback && p.feedback.length > 30 ? '...' : ''}</td>
+                    <td>
+                        <button class="btn-edit" onclick="openEditModal('parent', ${p.id})">编辑</button>
+                        <button class="btn-delete" onclick="openDeleteConfirm('parent', ${p.id})">删除</button>
+                    </td>
+                </tr>
+            `).join('') : '<tr><td colspan="7" class="no-data">暂无记录</td></tr>';
+
+            document.getElementById('parentInterviewsTableBody').innerHTML = html;
+        }
+
+        // 渲染任课教师联系记录
+        function renderTeacherContacts(data = teacherContacts) {
+            const html = data.length > 0 ? data.map(t => `
+                <tr>
+                    <td>${t.counselor_name || '未知辅导员'}</td>
+                    <td>${t.teacher_name || '未知'}</td>
+                    <td>${t.course_name || '未知'}</td>
+                    <td>${t.contactDate || t.date || ''}</td>
+                    <td>${(t.content || '').substring(0, 50)}${t.content && t.content.length > 50 ? '...' : ''}</td>
+                    <td>
+                        <button class="btn-edit" onclick="openEditModal('teacher', ${t.id})">编辑</button>
+                        <button class="btn-delete" onclick="openDeleteConfirm('teacher', ${t.id})">删除</button>
+                    </td>
+                </tr>
+            `).join('') : '<tr><td colspan="6" class="no-data">暂无记录</td></tr>';
+
+            document.getElementById('teacherContactsTableBody').innerHTML = html;
+        }
+
+        // 填充辅导员筛选器
+        function populateCounselorFilters() {
+            const options = '<option value="">全部</option>' + allCounselors.map(c => 
+                `<option value="${c.id}">${c.name}</option>`
+            ).join('');
+
+            document.getElementById('filterStudentCounselor').innerHTML = options;
+            document.getElementById('filterParentCounselor').innerHTML = options;
+            document.getElementById('filterTeacherCounselor').innerHTML = options;
+        }
+
+        // 切换辅导员卡片展开/收起
+        function toggleCounselorCard(card) {
+            card.classList.toggle('expanded');
+        }
+
+        // 筛选学生访谈
+        function filterStudentInterviews() {
+            const counselorId = document.getElementById('filterStudentCounselor').value;
+            const startDate = document.getElementById('filterStudentStartDate').value;
+            const endDate = document.getElementById('filterStudentEndDate').value;
+
+            let filtered = studentInterviews;
+
+            if (counselorId) {
+                filtered = filtered.filter(s => s.counselor_id === parseInt(counselorId));
+            }
+            if (startDate) {
+                filtered = filtered.filter(s => s.interview_date >= startDate);
+            }
+            if (endDate) {
+                filtered = filtered.filter(s => s.interview_date <= endDate);
+            }
+
+            renderStudentInterviews(filtered);
+        }
+
+        // 重置学生访谈筛选
+        function resetStudentFilters() {
+            document.getElementById('filterStudentCounselor').value = '';
+            document.getElementById('filterStudentStartDate').value = '';
+            document.getElementById('filterStudentEndDate').value = '';
+            renderStudentInterviews();
+        }
+
+        // 筛选家校联系
+        function filterParentInterviews() {
+            const counselorId = document.getElementById('filterParentCounselor').value;
+            const startDate = document.getElementById('filterParentStartDate').value;
+            const endDate = document.getElementById('filterParentEndDate').value;
+
+            let filtered = parentInterviews;
+
+            if (counselorId) {
+                filtered = filtered.filter(p => p.counselor_id === parseInt(counselorId));
+            }
+            if (startDate) {
+                filtered = filtered.filter(p => p.interview_date >= startDate);
+            }
+            if (endDate) {
+                filtered = filtered.filter(p => p.interview_date <= endDate);
+            }
+
+            renderParentInterviews(filtered);
+        }
+
+        // 重置家校联系筛选
+        function resetParentFilters() {
+            document.getElementById('filterParentCounselor').value = '';
+            document.getElementById('filterParentStartDate').value = '';
+            document.getElementById('filterParentEndDate').value = '';
+            renderParentInterviews();
+        }
+
+        // 筛选任课教师联系
+        function filterTeacherContacts() {
+            const counselorId = document.getElementById('filterTeacherCounselor').value;
+            const startDate = document.getElementById('filterTeacherStartDate').value;
+            const endDate = document.getElementById('filterTeacherEndDate').value;
+
+            let filtered = teacherContacts;
+
+            if (counselorId) {
+                filtered = filtered.filter(t => t.counselor_id === parseInt(counselorId));
+            }
+            if (startDate) {
+                filtered = filtered.filter(t => t.contact_date >= startDate);
+            }
+            if (endDate) {
+                filtered = filtered.filter(t => t.contact_date <= endDate);
+            }
+
+            renderTeacherContacts(filtered);
+        }
+
+        // 重置任课教师联系筛选
+        function resetTeacherFilters() {
+            document.getElementById('filterTeacherCounselor').value = '';
+            document.getElementById('filterTeacherStartDate').value = '';
+            document.getElementById('filterTeacherEndDate').value = '';
+            renderTeacherContacts();
+        }
+
+        // 打开添加模态框
+        function openAddModal(type) {
+            document.getElementById('modalTitle').textContent = getModalTitle(type, '添加');
+            document.getElementById('editId').value = '';
+            document.getElementById('editType').value = type;
+            
+            // 清空表单
+            document.getElementById('editCounselor').value = '';
+            document.getElementById('editStudentName').value = '';
+            document.getElementById('editParentStudentName').value = '';
+            document.getElementById('editParentName').value = '';
+            document.getElementById('editTeacherName').value = '';
+            document.getElementById('editCourseName').value = '';
+            document.getElementById('editDate').value = '';
+            document.getElementById('editContent').value = '';
+            document.getElementById('editFeedback').value = '';
+            
+            // 显示/隐藏字段
+            showFields(type);
+            
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        // 打开编辑模态框
+        function openEditModal(type, id) {
+            document.getElementById('modalTitle').textContent = getModalTitle(type, '编辑');
+            document.getElementById('editId').value = id;
+            document.getElementById('editType').value = type;
+            
+            // 获取记录数据
+            let record;
+            switch(type) {
+                case 'student':
+                    record = studentInterviews.find(s => s.id === id);
+                    break;
+                case 'parent':
+                    record = parentInterviews.find(p => p.id === id);
+                    break;
+                case 'teacher':
+                    record = teacherContacts.find(t => t.id === id);
+                    break;
+            }
+            
+            if (record) {
+                // 辅导员显示姓名而不是ID
+                document.getElementById('editCounselor').value = record.counselor_name || '';
+                // 日期字段名修正
+                document.getElementById('editDate').value = record.interviewDate || record.date || record.contactDate || '';
+                document.getElementById('editContent').value = record.content || '';
+                document.getElementById('editFeedback').value = record.feedback || '';
+                
+                if (type === 'student') {
+                    document.getElementById('editStudentName').value = record.student_name || '';
+                } else if (type === 'parent') {
+                    document.getElementById('editParentStudentName').value = record.student_name || '';
+                    document.getElementById('editParentName').value = record.parent_name || '';
+                } else if (type === 'teacher') {
+                    document.getElementById('editTeacherName').value = record.teacher_name || '';
+                    document.getElementById('editCourseName').value = record.course_name || '';
+                }
+            }
+            
+            // 显示/隐藏字段
+            showFields(type);
+            
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        // 显示/隐藏字段
+        function showFields(type) {
+            // 隐藏所有字段组
+            document.getElementById('studentFields').style.display = 'none';
+            document.getElementById('parentFields').style.display = 'none';
+            document.getElementById('teacherFields').style.display = 'none';
+            document.getElementById('feedbackField').style.display = 'none';
+            
+            // 移除所有字段的 required 属性
+            document.getElementById('editStudentName').required = false;
+            document.getElementById('editParentStudentName').required = false;
+            document.getElementById('editParentName').required = false;
+            document.getElementById('editTeacherName').required = false;
+            document.getElementById('editCourseName').required = false;
+            
+            // 根据类型显示对应字段并设置 required
+            switch(type) {
+                case 'student':
+                    document.getElementById('studentFields').style.display = 'block';
+                    document.getElementById('editStudentName').required = true;
+                    document.getElementById('feedbackField').style.display = 'block';
+                    break;
+                case 'parent':
+                    document.getElementById('parentFields').style.display = 'block';
+                    document.getElementById('editParentStudentName').required = true;
+                    document.getElementById('editParentName').required = true;
+                    document.getElementById('feedbackField').style.display = 'block';
+                    break;
+                case 'teacher':
+                    document.getElementById('teacherFields').style.display = 'block';
+                    document.getElementById('editTeacherName').required = true;
+                    document.getElementById('editCourseName').required = true;
+                    break;
+            }
+        }
+
+        // 获取模态框标题
+        function getModalTitle(type, action) {
+            switch(type) {
+                case 'student':
+                    return action + '学生访谈记录';
+                case 'parent':
+                    return action + '家校联系记录';
+                case 'teacher':
+                    return action + '任课教师联系记录';
+                default:
+                    return action + '记录';
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        // 打开删除确认对话框
+        function openDeleteConfirm(type, id) {
+            deleteData = { type, id };
+            document.getElementById('deleteConfirm').classList.add('active');
+        }
+
+        // 取消删除
+        function cancelDelete() {
+            document.getElementById('deleteConfirm').classList.remove('active');
+            deleteData = { type: '', id: null };
+        }
+
+        // 确认删除
+        async function confirmDelete() {
+            const { type, id } = deleteData;
+            
+            try {
+                let endpoint;
+                switch(type) {
+                    case 'student':
+                        endpoint = '/api/dl/student-interviews';
+                        break;
+                    case 'parent':
+                        endpoint = '/api/dl/parent-interviews';
+                        break;
+                    case 'teacher':
+                        endpoint = '/api/dl/teacher-contacts';
+                        break;
+                }
+                
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showMessage(result.message || '删除成功', 'success');
+                    // 重新加载数据
+                    await loadAllData();
+                } else {
+                    showMessage(result.message || '删除失败', 'error');
+                }
+            } catch (error) {
+                console.error('删除失败:', error);
+                showMessage('删除失败，请重试', 'error');
+            }
+            
+            cancelDelete();
+        }
+
+        // 表单提交处理
+        document.getElementById('editForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            console.log('=== 表单提交触发 ===');
+            
+            const type = document.getElementById('editType').value;
+            const id = document.getElementById('editId').value;
+            const isEdit = id !== '';
+            console.log('类型:', type, 'ID:', id, '是否编辑:', isEdit);
+            
+            try {
+                let endpoint, data;
+                
+                switch(type) {
+                    case 'student':
+                        endpoint = '/api/dl/student-interviews';
+                        data = {
+                            counselor_id: document.getElementById('editCounselor').value,
+                            student: document.getElementById('editStudentName').value,
+                            interviewDate: document.getElementById('editDate').value,
+                            interviewContent: document.getElementById('editContent').value,
+                            handlingSuggestion: document.getElementById('editFeedback').value
+                        };
+                        if (isEdit) data.id = id;
+                        console.log('学生访谈数据:', data);
+                        break;
+                    case 'parent':
+                        endpoint = '/api/dl/parent-interviews';
+                        data = {
+                            counselor_id: document.getElementById('editCounselor').value,
+                            student_name: document.getElementById('editParentStudentName').value,
+                            parent_name: document.getElementById('editParentName').value,
+                            contactDate: document.getElementById('editDate').value,
+                            contactContent: document.getElementById('editContent').value,
+                            handlingSuggestion: document.getElementById('editFeedback').value
+                        };
+                        if (isEdit) data.id = id;
+                        console.log('家校联系数据:', data);
+                        break;
+                    case 'teacher':
+                        endpoint = '/api/dl/teacher-contacts';
+                        data = {
+                            counselor_id: document.getElementById('editCounselor').value,
+                            teacher_name: document.getElementById('editTeacherName').value,
+                            course_name: document.getElementById('editCourseName').value,
+                            contactDate: document.getElementById('editDate').value,
+                            contactContent: document.getElementById('editContent').value
+                        };
+                        if (isEdit) data.id = id;
+                        console.log('教师联系数据:', data);
+                        break;
+                }
+                
+                console.log('请求方法:', isEdit ? 'PUT' : 'POST');
+                console.log('请求URL:', `${API_BASE}${endpoint}`);
+                console.log('请求数据:', JSON.stringify(data));
+                
+                const method = isEdit ? 'PUT' : 'POST';
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                console.log('响应状态:', response.status);
+                const result = await response.json();
+                console.log('响应数据:', result);
+                
+                if (response.ok) {
+                    showMessage(result.message || (isEdit ? '更新成功' : '添加成功'), 'success');
+                    closeModal();
+                    await loadAllData();
+                } else {
+                    showMessage(result.message || (isEdit ? '更新失败' : '添加失败'), 'error');
+                }
+            } catch (error) {
+                console.error('保存失败:', error);
+                showMessage('保存失败，请重试', 'error');
+            }
+        });
+
+        // API调用辅助函数
+        async function apiGet(endpoint) {
+            console.log(`正在调用API: ${API_BASE}${endpoint}`);
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`);
+                console.log(`API响应状态: ${response.status}`);
+                if (!response.ok) throw new Error(`API请求失败: ${response.status}`);
+                const data = await response.json();
+                console.log(`API返回数据:`, data);
+                return data;
+            } catch (error) {
+                console.error(`API GET错误 (${endpoint}):`, error);
+                return [];
+            }
+        }
+
+        // 显示消息
+        function showMessage(message, type = 'info') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+            
+            const container = document.querySelector('.container');
+            container.insertBefore(messageDiv, container.firstChild);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                // 清除本地存储的登录信息（如果有）
+                localStorage.removeItem('user');
+                sessionStorage.removeItem('user');
+                
+                // 跳转到登录页面
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>
